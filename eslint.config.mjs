@@ -12,6 +12,13 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Herramientas de agentes (no son código del sitio)
+    ".agents/**",
+    ".claude/**",
+    ".codex/**",
+    ".devin/**",
+    ".opencode/**",
+    ".impeccable/**",
   ]),
 ]);
 

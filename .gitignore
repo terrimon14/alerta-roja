@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Material fuente de trabajo (no publicar)
+/material_fuente/
+
+# Configuración personal de Claude Code (permisos locales)
+.claude/settings.local.json

@@ -1,0 +1,97 @@
+/**
+ * Registro central de fotografías del reportaje.
+ * Archivos en public/fotos_delivery/ (se respeta la carpeta original).
+ *
+ * `credito: null` → se muestra «Crédito pendiente». Complétalo con el nombre de quien tomó la foto.
+ * `foco` → object-position para recortes editoriales (qué parte de la foto se conserva).
+ *
+ * Fotos NO usadas a propósito (pendientes de confirmación del equipo):
+ * - delivery_viendo_una_casilla_de_costado.png → tiene la marca de agua «Dola AI»; podría ser generada con IA.
+ * - delivery_recogiendo_pedido.png → mismo formato que la anterior; confirmar que es una foto real.
+ * - delivery_en_moto_de_posando_de_lateral.jpg → es la misma toma que delivery_de_lado_en_moto.jpg.
+ */
+
+export type Foto = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  credito: string | null;
+  foco: string;
+};
+
+export const fotos = {
+  mochila: {
+    src: "/fotos_delivery/otra_toma_delivery_en_moto.JPG",
+    width: 5285,
+    height: 4284,
+    alt: "Repartidor de espaldas sobre su motocicleta, con capucha gris y una gran mochila térmica azul en primer plano.",
+    credito: null,
+    foco: "50% 55%",
+  },
+  grupo: {
+    src: "/fotos_delivery/estacion_de_delivery_otra_vista.jpg",
+    width: 2160,
+    height: 1366,
+    alt: "Grupo de repartidores con casco junto a sus motocicletas estacionadas y sus mochilas térmicas, en una calle con árboles.",
+    credito: null,
+    foco: "55% 50%",
+  },
+  nocturna: {
+    src: "/fotos_delivery/delivery_mostrando_cara_de_lado.JPG",
+    width: 5712,
+    height: 4284,
+    alt: "De noche, un repartidor con capucha de pie junto a su motocicleta con el faro encendido, en una calle residencial.",
+    credito: null,
+    foco: "45% 50%",
+  },
+  celular: {
+    src: "/fotos_delivery/delivery_de_frente_con_capucha_viendo_abajo.jpg",
+    width: 609,
+    height: 1082,
+    alt: "De noche, un repartidor con capucha y el rostro cubierto mira la pantalla de su celular.",
+    credito: null,
+    foco: "50% 40%",
+  },
+  enMoto: {
+    src: "/fotos_delivery/delivery_de_lado_en_moto.jpg",
+    width: 1920,
+    height: 1080,
+    alt: "Repartidor con capucha y el rostro cubierto sentado en su motocicleta frente a una reja, con su mochila térmica a la espalda.",
+    credito: null,
+    foco: "55% 45%",
+  },
+  esperando: {
+    src: "/fotos_delivery/estacion_de_deliverys_esperando_pedidos.webp",
+    width: 992,
+    height: 558,
+    alt: "Repartidores con casco y chalecos rojos esperando junto a sus motocicletas en la calle.",
+    credito: null,
+    foco: "40% 50%",
+  },
+  retrato: {
+    src: "/fotos_delivery/delivery_de_espalda_en_moto.JPG",
+    width: 5712,
+    height: 4284,
+    alt: "Primer plano de un repartidor con capucha y el rostro cubierto, con una radio sujeta al pecho y su mochila térmica azul.",
+    credito: null,
+    foco: "40% 35%",
+  },
+  filaMotos: {
+    src: "/fotos_delivery/estacion_de_delivery3.webp",
+    width: 992,
+    height: 558,
+    alt: "Fila de motocicletas estacionadas en una calle; al fondo, un repartidor con mochila térmica roja.",
+    credito: null,
+    foco: "50% 50%",
+  },
+} satisfies Record<string, Foto>;
+
+export type FotoId = keyof typeof fotos;
+
+export const logo = {
+  src: "/logo/logo.png",
+  width: 1274,
+  height: 1234,
+  alt: "Logo de Alerta Roja",
+};
