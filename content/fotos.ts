@@ -82,7 +82,7 @@ export const fotos = {
     src: "/fotos_delivery/delivery_viendo_una_casilla_de_costado.png",
     width: 1408,
     height: 3104,
-    alt: "De noche, un repartidor con casco y mochila térmica azul de pie frente a la ventanilla de una casilla, junto a una reja.",
+    alt: "José Serpa durante la entrega de un pedido: de noche, con casco y mochila térmica azul, frente a la ventanilla de una casilla.",
     credito: null,
     foco: "50% 42%",
   },

@@ -46,19 +46,20 @@ export function CifrasContexto({ tono = "papel" }: { tono?: "papel" | "noche" })
             </dt>
             <dd className="flex flex-col gap-2">
               <span className="max-w-[40ch] text-[1.125rem] leading-snug">{c.texto}</span>
-              <a
-                href={FUENTES[c.fuente]}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`block max-w-full font-mono text-[0.8125rem] leading-relaxed break-all underline decoration-1 underline-offset-[3px] transition-colors duration-200 ${
-                  papel
-                    ? "text-carbon/75 decoration-rojo-oscuro/60 hover:text-carbon"
-                    : "text-gris decoration-rojo/60 hover:text-blanco"
-                }`}
-              >
-                {FUENTES[c.fuente]}
-                <span className="sr-only"> (abre en una pestaña nueva)</span>
-              </a>
+              <p className={`font-mono text-[0.8125rem] leading-relaxed ${papel ? "text-carbon/75" : "text-gris"}`}>
+                FUENTE:{" "}
+                <a
+                  href={FUENTES[c.fuente]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`break-all underline decoration-1 underline-offset-[3px] transition-colors duration-200 ${
+                    papel ? "decoration-rojo-oscuro/60 hover:text-carbon" : "decoration-rojo/60 hover:text-blanco"
+                  }`}
+                >
+                  {FUENTES[c.fuente]}
+                  <span className="sr-only"> (abre en una pestaña nueva)</span>
+                </a>
+              </p>
             </dd>
           </Revelar>
         ))}
