@@ -97,8 +97,8 @@ export default function Inicio() {
               <TextoConGlosario texto={introduccion[1].split(". ")[0] + "."} />
             </p>
             <p className="font-mono text-[0.8125rem] leading-relaxed text-gris">
-              El oficio contado por José Serpa, repartidor con unos seis años en el rubro, y lo que el reportaje registró en sus
-              seguimientos.
+              El infiltrado acompaña una entrega para ver cómo se gestionan los cobros adicionales, y lo que el reportaje
+              registró en sus seguimientos.
             </p>
             <div>
               <BotonEnlace href="/desde-adentro" variante="contorno">

@@ -139,6 +139,29 @@ h3 {
   }
 }
 
+/* ---------- Logo del navbar: moneda que gira ----------
+   Giro continuo en 3D sobre el eje vertical (rotateY), como una moneda de videojuego.
+   La estructura, el halo y la duración (una vuelta cada 3,6 s) van como utilidades en
+   components/ui/Logo.tsx; aquí solo quedan los fotogramas clave. */
+@keyframes moneda-giro {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+@keyframes moneda-luz {
+  from {
+    opacity: 0.5;
+    transform: scaleX(1);
+  }
+  to {
+    opacity: 0.08;
+    transform: scaleX(0.12);
+  }
+}
+
 /* ---------- Término del glosario ---------- */
 .termino-glosario {
   font: inherit;

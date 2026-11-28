@@ -1,127 +1,17 @@
 import type { Fragmento } from "./entrevista";
-import type { FotoId } from "./fotos";
 
 /**
- * DESDE ADENTRO — cómo es trabajar en el servicio de delivery.
+ * DESDE ADENTRO — el apartado del infiltrado.
  *
- * Fuente del contenido principal: la entrevista en video con José Serpa (la misma que se
- * publica en «Detrás del casco»), a partir del resumen entregado por el equipo.
- * - Se escribe en tercera persona, sin comillas: es un resumen, no una transcripción.
- * - José Serpa es repartidor entrevistado. NO se le presenta como «el infiltrado».
- * - El video no se repite aquí: se enlaza a «Detrás del casco».
- *
- * Fotografías: imágenes de apoyo sobre el trabajo de delivery (content/fotos.ts).
- * Ninguna corresponde a José Serpa ni se presenta como retrato suyo.
- * `faltan`: fotografías que el apartado necesita y aún no existen en el proyecto.
+ * Contenido: el episodio en video «El infiltrado» (`infiltrado`) y los párrafos del
+ * reportaje escrito que registran los seguimientos desde el interior del servicio.
+ * La entrevista con José Serpa NO va aquí: pertenece a «Detrás del casco» (/entrevista,
+ * resumen en content/resumen-entrevista.ts).
  */
 
-export const fuente = {
-  entrevistado: "José Serpa",
-  oficio: "Repartidor",
-  edad: "40 años",
-  experiencia: "Aproximadamente seis años en el rubro",
-  lugar: "Una plazuela de Cochabamba",
-  formato: "Entrevista en video",
-};
-
-export const presentacion =
-  "El video presenta una entrevista realizada en una plazuela de Cochabamba con José Serpa, un repartidor de 40 años con aproximadamente seis años de experiencia en el rubro del delivery. Comparte los aspectos positivos y negativos de su oficio y los aprendizajes que ha adquirido trabajando.";
-
-export type Tema = { titulo: string; parrafos: string[] };
-
-export type BloqueOficio = {
-  id: string;
-  numero: number;
-  titulo: string;
-  temas: Tema[];
-  /** fotografía de apoyo grande del bloque */
-  foto: FotoId;
-  /** fotografía secundaria, entre los temas */
-  fotoSecundaria?: FotoId;
-  /** fotografías que harían falta para este bloque (se muestran como espacios preparados) */
-  faltan: { titulo: string; detalle: string }[];
-};
-
-export const bloques: BloqueOficio[] = [
-  {
-    id: "inicios",
-    numero: 1,
-    titulo: "Inicios, crecimiento y dinámicas del trabajo",
-    temas: [
-      {
-        titulo: "Primeros pasos",
-        parrafos: [
-          "Comenzó repartiendo botellones de agua por un sueldo mínimo. Posteriormente compró una bicicleta para trabajar por las tardes, mientras combinaba ambos empleos.",
-        ],
-      },
-      {
-        titulo: "Evolución del servicio",
-        parrafos: [
-          "Señala que la demanda de delivery creció notablemente. Antes se concentraba principalmente en los horarios de comida; actualmente las personas utilizan este servicio para diferentes tipos de envíos y recados cotidianos.",
-        ],
-      },
-      {
-        titulo: "Sacrificios familiares",
-        parrafos: [
-          "Explica que le gusta trabajar en la calle y en moto, pero que el oficio exige sacrificar horarios habituales para compartir con la familia, como el almuerzo o la cena, porque esos momentos coinciden con los horarios de mayor demanda e ingresos.",
-        ],
-      },
-    ],
-    foto: "esperando",
-    fotoSecundaria: "celular",
-    faltan: [],
-  },
-  {
-    id: "vehiculos-y-clientes",
-    numero: 2,
-    titulo: "Bicicleta frente a motocicleta y dificultades con los clientes",
-    temas: [
-      {
-        titulo: "Diferencias entre vehículos",
-        parrafos: [
-          "La bicicleta permite utilizar atajos y ciclovías, pero limita las distancias y dificulta los trayectos con subidas. La motocicleta permite realizar recorridos más largos y obtener mayores ingresos, aunque también implica gastos como la gasolina.",
-        ],
-      },
-      {
-        titulo: "Cobros y clientes difíciles",
-        parrafos: [
-          "Relata situaciones con clientes que regatean, no pagan o dejan pedidos sin recibir. Menciona experiencias relacionadas con pedidos de trancapecho y conflictos en distintas zonas.",
-        ],
-      },
-      {
-        titulo: "Sobreprecios y mala reputación",
-        parrafos: [
-          "Critica a los repartidores que incrementan los precios de los productos o inventan tiempos de espera para obtener unos bolivianos adicionales. Advierte que estas prácticas perjudican la reputación del sector y dificultan su profesionalización.",
-        ],
-      },
-    ],
-    foto: "filaMotos",
-    fotoSecundaria: "grupo",
-    faltan: [
-      { titulo: "Repartidor en bicicleta", detalle: "Para acompañar la comparación entre bicicleta y motocicleta." },
-      { titulo: "Entrega de un pedido", detalle: "El momento en que el repartidor entrega el pedido y cobra al cliente." },
-    ],
-  },
-];
-
-/** Comparación visual bicicleta / motocicleta (datos del tema «Diferencias entre vehículos»). */
-export const comparacionVehiculos = {
-  bicicleta: { a_favor: ["Permite utilizar atajos", "Permite usar ciclovías"], en_contra: ["Limita las distancias", "Dificulta los trayectos con subidas"] },
-  motocicleta: { a_favor: ["Recorridos más largos", "Mayores ingresos"], en_contra: ["Gastos como la gasolina"] },
-};
-
-export const mensajeFinal = {
-  titulo: "Mensaje final",
-  parrafos: [
-    "Al finalizar, pide empatía y buen trato por parte de los clientes.",
-    "También llama a sus compañeros repartidores a ser solidarios y respetuosos para realizar bien su trabajo y proteger el sustento de todos.",
-  ],
-};
-
 /**
- * TESTIMONIO DEL INFILTRADO — pendiente.
- * El equipo aún no entregó este material. Mientras `testimonio` sea null y `imagenes`
- * esté vacío, la página lo indica como pendiente.
+ * MATERIAL ADICIONAL DEL INFILTRADO (opcional).
+ * Mientras `testimonio` sea null e `imagenes` esté vacío, no se muestra nada.
  * - testimonio: cada párrafo, tal como lo entregue el equipo (sin reescribir).
  * - imagenes: copia las fotos en public/images/desde-adentro/ y añádelas aquí.
  */
@@ -146,3 +36,35 @@ export const registrosSeguimiento: { etiqueta: string; fragmento: Fragmento }[] 
   { etiqueta: "El alquiler del «handy»", fragmento: { seccion: "trabajar-sobre-dos-ruedas", parrafo: 5 } },
   { etiqueta: "El recibo de la farmacia", fragmento: { seccion: "el-comprobante-que-falta", parrafo: 2 } },
 ];
+
+/**
+ * EL INFILTRADO — episodio en video (material entregado por el equipo).
+ * - `presentacion`: texto LITERAL del equipo; no se resume ni se reescribe.
+ * - `momentos`: lo que muestra el video según el resumen del equipo. No se agregan
+ *   diálogos, testimonios ni escenas que no estén en ese resumen.
+ * - No se nombra al infiltrado ni al cliente.
+ * - Los 25 Bs entre la compra y el total NO son ganancia neta: son 15 Bs de diferencia
+ *   en el producto más 10 Bs por delivery; no se conocen los otros gastos del repartidor.
+ */
+export const infiltrado = {
+  youtubeUrl: "https://www.youtube.com/watch?v=SarxMPUWRXs",
+  titulo: "El infiltrado",
+  presentacion:
+    "En este nuevo episodio del infiltrado nos adentramos en el día a día del servicio de delivery para descubrir todos los secretos detrás de cada entrega. Acompañaremos al repartidor en su ruta para ver de cerca cómo funciona su trabajo, de qué manera se gestionan los cobros adicionales y, lo más importante, cuál es la reacción real de los clientes al momento de recibir su pedido: ¿pagarán sin decir nada o habrá algún reclamo?",
+  momentos: [
+    { titulo: "Preparación", texto: "El equipo se dirige a una central de delivery para equiparse y esperar un pedido." },
+    { titulo: "Compra del producto", texto: "Se realiza el pedido de una botella de vino. El repartidor infiltrado compra el producto en una tienda por 35 Bs." },
+    { titulo: "Entrega y cobro", texto: "Al llegar al domicilio del cliente, cobra 50 Bs por el producto y 10 Bs por el servicio de entrega: un total de 60 Bs." },
+    { titulo: "Reacción del cliente", texto: "El cliente acepta el pedido sin realizar objeciones ni reclamos sobre el costo." },
+  ],
+  /** Desglose económico del caso (Bs). */
+  cifras: { compra: 35, producto: 50, diferencia: 15, delivery: 10, total: 60 },
+};
+
+/** Se ejecuta al compilar la página: si una operación del caso no cuadra, la compilación se detiene. */
+export function verificarInfiltrado(): void {
+  const c = infiltrado.cifras;
+  if (c.compra + c.diferencia !== c.producto || c.producto + c.delivery !== c.total) {
+    throw new Error("content/desde-adentro.ts → infiltrado.cifras: las operaciones no cuadran.");
+  }
+}

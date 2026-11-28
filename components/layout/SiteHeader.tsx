@@ -45,6 +45,12 @@ export function SiteHeader() {
     const valor = typeof v === "function" ? v(menuAbierto) : v;
     setMenuEnRuta(valor ? pathname : null);
   };
+  // Cierra al elegir cualquier opción: las anclas de la misma ruta no cambian el pathname.
+  // Se libera el scroll de inmediato para que Lenis/el navegador puedan ir al ancla.
+  const cerrarMenu = () => {
+    bloquearScroll(false);
+    setMenuEnRuta(null);
+  };
   const seccionVisible = useSeccionVisible(pathname === "/");
   const reducir = useReducedMotion();
   const idMenu = useId();
@@ -74,7 +80,7 @@ export function SiteHeader() {
       )}
       <div className="gutter mx-auto flex h-[var(--nav-h)] max-w-[96rem] items-center justify-between gap-6">
         <Link href="/" aria-label="Alerta Roja · Inicio" className="shrink-0">
-          <Logo size={34} priority />
+          <Logo size={34} priority moneda />
         </Link>
 
         {/* Escritorio */}
@@ -122,19 +128,23 @@ export function SiteHeader() {
           <motion.nav
             id={idMenu}
             aria-label="Principal"
-            className="fixed inset-x-0 top-[var(--nav-h)] bottom-0 overflow-y-auto overscroll-contain bg-noche xl:hidden"
+            // data-lenis-prevent: con el menú abierto Lenis está detenido y anula todo gesto de
+            // desplazamiento (rueda y táctil) salvo en los contenedores marcados así.
+            data-lenis-prevent
+            className="menu-movil fixed inset-x-0 top-[var(--nav-h)] bottom-0 max-h-[calc(100dvh-var(--nav-h))] touch-pan-y overflow-x-hidden overflow-y-auto overscroll-contain bg-noche xl:hidden"
             initial={reducir ? { opacity: 0 } : { opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reducir ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
           >
-            <ul className="gutter flex flex-col pb-[max(2rem,env(safe-area-inset-bottom))] pt-4">
+            <ul className="gutter flex min-w-0 flex-col pb-[max(2rem,env(safe-area-inset-bottom))] pt-4">
               {navegacion.map((item) => {
                 const activo = estaActivo(pathname, item, seccionVisible);
                 return (
                   <li key={item.href} className="border-b border-gris/15">
                     <Link
                       href={item.href}
+                      onClick={cerrarMenu}
                       aria-current={activo ? "page" : undefined}
                       className={`flex min-h-14 items-center justify-between gap-4 py-3 ${activo ? "text-rojo" : "text-blanco"}`}
                     >
@@ -152,6 +162,7 @@ export function SiteHeader() {
                           <li key={h.href}>
                             <Link
                               href={h.href}
+                              onClick={cerrarMenu}
                               aria-current={pathname === h.href ? "page" : undefined}
                               className={`flex min-h-11 items-baseline gap-3 py-1 text-lg ${
                                 pathname === h.href ? "text-rojo" : "text-gris"
@@ -174,6 +185,7 @@ export function SiteHeader() {
                     <li key={c.href}>
                       <Link
                         href={c.href}
+                        onClick={cerrarMenu}
                         aria-current={pathname === c.href ? "page" : undefined}
                         className={`etiqueta inline-flex min-h-11 items-center underline decoration-rojo underline-offset-4 ${
                           pathname === c.href ? "text-blanco" : "text-gris"
