@@ -1,22 +1,20 @@
-import Image from "next/image";
 import { Hero } from "@/components/home/Hero";
 import { IndiceSecciones } from "@/components/reportaje/IndiceSecciones";
 import { EncabezadoSeccion } from "@/components/ui/EncabezadoSeccion";
 import { BotonEnlace } from "@/components/ui/BotonEnlace";
 import { FotoEditorial } from "@/components/ui/FotoEditorial";
 import { Revelar } from "@/components/motion/Revelar";
-import { Profundidad } from "@/components/motion/Profundidad";
 import { PresentacionEntrevista } from "@/components/entrevista/PresentacionEntrevista";
 import { EstudioPodcast } from "@/components/podcast/EstudioPodcast";
 import { GrupoEquipo } from "@/components/equipo/GrupoEquipo";
+import { Comparativa, Leyenda, AclaracionGanancia } from "@/components/radiografia/InfografiaCobro";
 import { TextoConGlosario } from "@/components/glosario/TextoConGlosario";
 import { introduccion, TITULO_REPORTAJE } from "@/content/reportaje";
 import { minutosDeLectura, seccionesLectura } from "@/content/estructura";
-import { fotos } from "@/content/fotos";
-import { reportajeAudiovisual, idDeYouTube } from "@/content/medios";
+import { AUDIOVISUAL_PUBLICADO } from "@/content/medios";
+import { BloqueAudiovisual } from "@/components/home/BloqueAudiovisual";
 
 export default function Inicio() {
-  const audiovisualListo = !!idDeYouTube(reportajeAudiovisual.youtubeUrl);
 
   return (
     <>
@@ -51,7 +49,8 @@ export default function Inicio() {
           </div>
           <FotoEditorial
             foto="grupo"
-            aspecto="4 / 5"
+            aspecto="3 / 2"
+            aspectoLg="4 / 5"
             sizes="(min-width: 1024px) 40vw, 100vw"
             tono="papel"
             className="lg:mt-24"
@@ -59,11 +58,11 @@ export default function Inicio() {
         </div>
       </section>
 
-      {/* B · Reportaje escrito */}
+      {/* 01 · La verdad oculta de un delivery (reportaje escrito) */}
       <section id="reportaje" aria-labelledby="t-reportaje" className="bg-noche">
         <div className="gutter mx-auto grid max-w-[96rem] gap-12 py-[clamp(5rem,11vw,9rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div className="flex flex-col gap-8 lg:sticky lg:top-[calc(var(--nav-h)+3rem)] lg:self-start">
-            <EncabezadoSeccion etiqueta="Reportaje escrito" id="t-reportaje" animado={{ lineas: TITULO_REPORTAJE, efecto: "maquina" }} />
+            <EncabezadoSeccion etiqueta="01 · La verdad oculta de un delivery" id="t-reportaje" animado={{ lineas: TITULO_REPORTAJE, efecto: "maquina" }} />
             <Revelar efecto="emerger" className="flex flex-col gap-8">
               <p className="font-mono text-[0.875rem] leading-relaxed tracking-[0.06em] text-gris uppercase">
                 Introducción · {seccionesLectura.length} secciones · Conclusión
@@ -81,48 +80,73 @@ export default function Inicio() {
         </div>
       </section>
 
-      {/* C · Reportaje audiovisual */}
-      <section id="audiovisual" aria-labelledby="t-audiovisual" className="relative isolate overflow-hidden bg-noche">
-        <Profundidad className="-z-20">
-          <Image
-            src={fotos.nocturna.src}
-            alt={fotos.nocturna.alt}
-            fill
-            sizes="100vw"
-            className="object-cover brightness-[0.55]"
-            style={{ objectPosition: fotos.nocturna.foco }}
+      {/* 02 · Desde adentro (testimonio del infiltrado) */}
+      <section id="desde-adentro" aria-labelledby="t-desde-adentro" className="relative isolate overflow-hidden bg-carbon">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(55%_70%_at_90%_100%,rgb(111_35_34/0.4),transparent_70%)]"
+        />
+        <div className="gutter mx-auto grid max-w-[96rem] gap-10 py-[clamp(5rem,10vw,8rem)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
+          <EncabezadoSeccion
+            etiqueta="02 · Desde adentro · Testimonio del infiltrado"
+            id="t-desde-adentro"
+            animado={{ lineas: "Desde adentro", efecto: "juntar" }}
           />
-        </Profundidad>
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,var(--color-noche)_0%,rgb(0_3_7/0.35)_60%,rgb(0_3_7/0.6)_100%)]" />
-        <div className="gutter mx-auto flex min-h-[min(88svh,52rem)] max-w-[96rem] flex-col justify-end gap-8 py-[clamp(4rem,9vw,7rem)]">
-          <EncabezadoSeccion etiqueta="Reportaje audiovisual" id="t-audiovisual" animado={{ lineas: "En video", efecto: "barrido" }} />
-          <Revelar efecto="emerger" className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-            <p className="max-w-[52ch] text-[1.1875rem] leading-relaxed text-blanco/90">
-              {reportajeAudiovisual.descripcion ?? (
-                <>
-                  <span className="font-mono text-[0.875rem] uppercase tracking-[0.1em] text-rojo">Video pendiente.</span>{" "}
-                  El reportaje audiovisual se publicará en esta sección cuando el equipo entregue el enlace.
-                </>
-              )}
+          <Revelar efecto="emerger" className="flex flex-col gap-6">
+            <p className="max-w-[46ch] text-[1.1875rem] leading-relaxed text-blanco/90">
+              <TextoConGlosario texto={introduccion[1].split(". ")[0] + "."} />
             </p>
-            <BotonEnlace href="/audiovisual" variante={audiovisualListo ? "rojo" : "contorno"}>
-              {audiovisualListo ? "Ver el reportaje audiovisual" : "Ir a la sección"}
-            </BotonEnlace>
+            <p className="font-mono text-[0.8125rem] leading-relaxed text-gris">
+              El oficio contado por José Serpa, repartidor con unos seis años en el rubro, y lo que el reportaje registró en sus
+              seguimientos.
+            </p>
+            <div>
+              <BotonEnlace href="/desde-adentro" variante="contorno">
+                Ir al apartado
+              </BotonEnlace>
+            </div>
           </Revelar>
         </div>
       </section>
 
-      {/* D · Entrevista */}
-      <section id="entrevista" aria-labelledby="t-entrevista">
-        <PresentacionEntrevista variante="portada" idTitulo="t-entrevista" />
-      </section>
-
-      {/* E · Podcast */}
+      {/* 03 · La voz de quienes piden (podcast) */}
       <section id="podcast" aria-labelledby="t-podcast">
         <EstudioPodcast variante="portada" idTitulo="t-podcast" />
       </section>
 
-      {/* F · Equipo (última sección) */}
+      {/* 04 · Detrás del casco (entrevista) */}
+      <section id="entrevista" aria-labelledby="t-entrevista">
+        <PresentacionEntrevista variante="portada" idTitulo="t-entrevista" />
+      </section>
+
+      {/* 05 · Radiografía del cobro (diagrama) */}
+      <section id="radiografia" aria-labelledby="t-radiografia" className="bg-blanco text-carbon">
+        <div className="gutter mx-auto flex max-w-[96rem] flex-col gap-10 py-[clamp(5rem,11vw,9rem)]">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+            <EncabezadoSeccion
+              etiqueta="05 · Radiografía del cobro · Diagrama"
+              id="t-radiografia"
+              tono="papel"
+              animado={{ lineas: [{ texto: "Radiografía" }, { texto: "del cobro", className: "text-rojo-oscuro" }], efecto: "deslizar" }}
+            />
+            <Revelar efecto="emerger">
+              <BotonEnlace href="/radiografia-del-cobro" variante="contorno-papel">
+                Ver el diagrama completo
+              </BotonEnlace>
+            </Revelar>
+          </div>
+          <Revelar efecto="emerger" className="flex flex-col gap-4">
+            <Leyenda />
+            <Comparativa enlace="/radiografia-del-cobro" />
+            <AclaracionGanancia />
+          </Revelar>
+        </div>
+      </section>
+
+      {/* Complementaria · Reportaje audiovisual (desactivado temporalmente: content/medios.ts) */}
+      {AUDIOVISUAL_PUBLICADO && <BloqueAudiovisual />}
+
+      {/* Complementaria · Equipo (última sección) */}
       <section id="equipo" aria-labelledby="t-equipo" className="relative isolate bg-noche">
         <div
           aria-hidden="true"

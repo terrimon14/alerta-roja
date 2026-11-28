@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BandaApartado, SiguienteApartado } from "@/components/apartados/NavegacionApartados";
 import { EstudioPodcast } from "@/components/podcast/EstudioPodcast";
 import { podcast } from "@/content/medios";
 
@@ -8,5 +9,11 @@ export const metadata: Metadata = {
 };
 
 export default function PodcastPage() {
-  return <EstudioPodcast variante="pagina" />;
+  return (
+    <>
+      <BandaApartado href="/podcast" />
+      <EstudioPodcast variante="pagina" />
+      <SiguienteApartado href="/podcast" />
+    </>
+  );
 }

@@ -6,6 +6,8 @@ type Props = {
   foto: FotoId;
   /** relación de aspecto del recorte, p. ej. "4 / 5" */
   aspecto?: string;
+  /** recorte distinto desde 1024 px (escritorio); si falta, se usa `aspecto` */
+  aspectoLg?: string;
   sizes: string;
   pie?: string;
   className?: string;
@@ -20,6 +22,7 @@ type Props = {
 export function FotoEditorial({
   foto,
   aspecto,
+  aspectoLg,
   sizes,
   pie,
   className = "",
@@ -31,8 +34,13 @@ export function FotoEditorial({
   const f = fotos[foto];
   const imagen = (
     <div
-      className="relative w-full overflow-hidden bg-carbon"
-      style={{ aspectRatio: aspecto ?? `${f.width} / ${f.height}` }}
+      // Con dos recortes, ambos van como variables CSS: un aspect-ratio en línea anularía la clase lg:
+      className={`relative w-full overflow-hidden bg-carbon ${aspectoLg ? "[aspect-ratio:var(--aspecto)] lg:[aspect-ratio:var(--aspecto-lg)]" : ""}`}
+      style={
+        aspectoLg
+          ? { ["--aspecto" as string]: aspecto ?? `${f.width} / ${f.height}`, ["--aspecto-lg" as string]: aspectoLg }
+          : { aspectRatio: aspecto ?? `${f.width} / ${f.height}` }
+      }
     >
       <Image
         src={f.src}
@@ -49,13 +57,19 @@ export function FotoEditorial({
   return (
     <figure className={className}>
       {revelar ? <Revelar efecto="revelado">{imagen}</Revelar> : imagen}
-      <figcaption className={`mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 font-mono text-[0.8125rem] leading-relaxed ${textoPie}`}>
-        {pie && <span className="max-w-[60ch]">{pie}</span>}
-        <span>
-          {nota ? `${nota} · ` : ""}
-          Foto: {f.credito ?? "crédito pendiente"}
-        </span>
-      </figcaption>
+      {/* El crédito solo aparece cuando está confirmado en content/fotos.ts */}
+      {(pie || nota || f.credito) && (
+        <figcaption className={`mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 font-mono text-[0.8125rem] leading-relaxed ${textoPie}`}>
+          {pie && <span className="max-w-[60ch]">{pie}</span>}
+          {(nota || f.credito) && (
+            <span>
+              {nota}
+              {nota && f.credito ? " · " : ""}
+              {f.credito && `Foto: ${f.credito}`}
+            </span>
+          )}
+        </figcaption>
+      )}
     </figure>
   );
 }

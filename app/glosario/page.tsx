@@ -35,7 +35,6 @@ export default function GlosarioPage() {
     const l = inicial(t.termino);
     grupos.set(l, [...(grupos.get(l) ?? []), t]);
   }
-  const pendientes = terminos.filter((t) => !t.definicion).length;
 
   return (
     <div className="bg-blanco text-carbon">
@@ -49,11 +48,6 @@ export default function GlosarioPage() {
           {terminos.length} términos que el equipo señaló en el reportaje escrito; en el texto aparecen subrayados en rojo y
           al tocarlos se muestra su definición.
         </p>
-        {pendientes > 0 && (
-          <p className="mt-4 max-w-[60ch] border-l-2 border-rojo-oscuro pl-4 font-mono text-[0.875rem] leading-relaxed text-carbon/80">
-            {pendientes} de {terminos.length} términos no tienen definición en el archivo del glosario.
-          </p>
-        )}
         <nav aria-label="Índice alfabético" className="mt-10 flex flex-wrap gap-1">
           {[...grupos.keys()].map((l) => (
             <a
@@ -84,13 +78,13 @@ export default function GlosarioPage() {
                     <dd className="mt-3 flex flex-col gap-3">
                       {t.definicion ? (
                         <p className="max-w-[60ch] text-[1.125rem] leading-relaxed">{t.definicion}</p>
-                      ) : (
-                        <p className="max-w-[60ch] text-[1.0625rem] leading-relaxed text-carbon/80">
-                          <span className="font-mono text-[0.8125rem] uppercase tracking-[0.1em] text-rojo-oscuro">
-                            Definición pendiente.
-                          </span>{" "}
-                          {t.fuente ? "El glosario remite a la fuente original:" : "La definición aún no fue entregada por el equipo."}
+                      ) : t.sigla ? (
+                        <p className="max-w-[60ch] text-[1.125rem] leading-relaxed">
+                          Sigla de {t.sigla}. En el reportaje se cita como fuente de datos.
                         </p>
+                      ) : null}
+                      {t.fuente && !t.definicion && (
+                        <span className="font-mono text-[0.75rem] tracking-[0.12em] text-carbon/70 uppercase">Fuente consultada</span>
                       )}
                       {t.fuente && (
                         <a
@@ -102,11 +96,6 @@ export default function GlosarioPage() {
                           {t.fuente.replace(/^https?:\/\/(www\.)?/, "")}
                           <span className="sr-only"> (se abre en una pestaña nueva)</span>
                         </a>
-                      )}
-                      {t.revision && (
-                        <p className="max-w-[60ch] border-l-2 border-rojo-oscuro bg-carbon/5 px-3 py-2 font-mono text-[0.8125rem] leading-relaxed text-carbon/85">
-                          <span className="text-rojo-oscuro">Para revisión del equipo:</span> {t.revision}
-                        </p>
                       )}
                       {donde.get(t.id) && (
                         <p className="font-mono text-[0.8125rem] text-carbon/80">

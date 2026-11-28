@@ -163,12 +163,12 @@ function Ventana({ abierto, cerrar }: { abierto: NonNullable<GlosarioAbierto>; c
         </h2>
         {termino?.definicion ? (
           <p className="text-[1.0625rem] leading-relaxed text-blanco/90">{termino.definicion}</p>
-        ) : (
-          <p className="text-[1.0625rem] leading-relaxed text-gris">
-            <span className="font-mono text-[0.8125rem] uppercase tracking-[0.1em] text-rojo">Definición pendiente.</span>{" "}
-            {termino?.fuente ? "El glosario remite a la fuente original:" : "El equipo aún no entregó la definición de este término."}
+        ) : termino?.sigla ? (
+          <p className="text-[1.0625rem] leading-relaxed text-blanco/90">
+            Sigla de {termino.sigla}. En el reportaje se cita como fuente de datos.
           </p>
-        )}
+        ) : null}
+        {termino?.fuente && !termino.definicion && <span className="etiqueta text-[0.6875rem] text-gris">Fuente consultada</span>}
         {termino?.fuente && (
           <a
             href={termino.fuente}

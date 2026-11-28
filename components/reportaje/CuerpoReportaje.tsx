@@ -92,17 +92,17 @@ function FotoApertura({ foto }: { foto: FotoId }) {
     <FotoEditorial
       foto={foto}
       aspecto="4 / 5"
-      sizes="(min-width: 768px) 28rem, 100vw"
+      sizes="(min-width: 768px) 24rem, 100vw"
       tono="papel"
-      className="mx-auto mb-12 max-w-[28rem] md:mb-16"
+      className="mx-auto mb-12 max-w-[24rem] md:mb-16"
     />
   ) : (
     <FotoEditorial
       foto={foto}
       aspecto="16 / 9"
-      sizes="(min-width: 1280px) 64rem, (min-width: 1024px) 70vw, 100vw"
+      sizes="(min-width: 1024px) 52rem, 100vw"
       tono="papel"
-      className="mx-auto mb-12 max-w-[64rem] md:mb-16"
+      className="mx-auto mb-12 max-w-[52rem] md:mb-16"
     />
   );
 }

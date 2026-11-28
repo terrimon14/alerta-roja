@@ -4,12 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { navegacion, type ItemNav } from "@/content/navegacion";
+import { navegacion, navegacionComplementaria, type ItemNav } from "@/content/navegacion";
 import { Logo } from "@/components/ui/Logo";
 import { bloquearScroll } from "@/lib/scroll";
 
 function estaActivo(pathname: string, item: ItemNav, seccionVisible: string | null) {
-  if (pathname === "/") return seccionVisible === item.ancla;
+  if (pathname === "/") return !!item.ancla && seccionVisible === item.ancla;
   return pathname === item.href || pathname.startsWith(item.href + "/");
 }
 
@@ -19,7 +19,7 @@ function useSeccionVisible(activo: boolean) {
   useEffect(() => {
     if (!activo) return;
     const elementos = navegacion
-      .map((n) => document.getElementById(n.ancla))
+      .map((n) => (n.ancla ? document.getElementById(n.ancla) : null))
       .filter((e): e is HTMLElement => !!e);
     const obs = new IntersectionObserver(
       (entradas) => {
@@ -89,6 +89,7 @@ export function SiteHeader() {
                 reducir={!!reducir}
               />
             ))}
+            <MasEscritorio pathname={pathname} reducir={!!reducir} />
           </ul>
         </nav>
 
@@ -135,11 +136,14 @@ export function SiteHeader() {
                     <Link
                       href={item.href}
                       aria-current={activo ? "page" : undefined}
-                      className={`titular flex min-h-14 items-center justify-between py-3 text-[2rem] ${
-                        activo ? "text-rojo" : "text-blanco"
-                      }`}
+                      className={`flex min-h-14 items-center justify-between gap-4 py-3 ${activo ? "text-rojo" : "text-blanco"}`}
                     >
-                      {item.etiqueta}
+                      <span className="flex flex-col gap-1">
+                        <span className="font-mono text-[0.75rem] tracking-[0.12em] text-gris uppercase">
+                          {String(item.numero).padStart(2, "0")} · {item.categoria}
+                        </span>
+                        <span className="titular text-[1.875rem] leading-[0.95]">{item.etiqueta}</span>
+                      </span>
                       <span aria-hidden="true" className="font-mono text-base text-gris">→</span>
                     </Link>
                     {item.hijos && (
@@ -164,9 +168,22 @@ export function SiteHeader() {
                 );
               })}
               <li className="pt-6">
-                <Link href="/glosario" className="etiqueta inline-flex min-h-11 items-center text-gris underline decoration-rojo underline-offset-4">
-                  Glosario
-                </Link>
+                <p className="etiqueta mb-2 text-gris/80">Más de la investigación</p>
+                <ul className="flex flex-wrap gap-x-6 gap-y-1">
+                  {navegacionComplementaria.map((c) => (
+                    <li key={c.href}>
+                      <Link
+                        href={c.href}
+                        aria-current={pathname === c.href ? "page" : undefined}
+                        className={`etiqueta inline-flex min-h-11 items-center underline decoration-rojo underline-offset-4 ${
+                          pathname === c.href ? "text-blanco" : "text-gris"
+                        }`}
+                      >
+                        {c.etiqueta}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </li>
             </ul>
           </motion.nav>
@@ -214,7 +231,8 @@ function ItemEscritorio({
     <Link
       href={item.href}
       aria-current={activo ? "page" : undefined}
-      className={`relative flex h-[var(--nav-h)] items-center px-3 font-display text-[1.0625rem] font-semibold uppercase tracking-[0.06em] transition-colors duration-200 ${
+      title={`${String(item.numero).padStart(2, "0")} · ${item.categoria}`}
+      className={`relative flex h-[var(--nav-h)] items-center px-2.5 font-display text-[1rem] font-semibold uppercase tracking-[0.05em] whitespace-nowrap transition-colors duration-200 ${
         activo ? "text-blanco" : "text-gris hover:text-blanco"
       }`}
     >
@@ -280,6 +298,81 @@ function ItemEscritorio({
                 </li>
               ))}
             </ol>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </li>
+  );
+}
+
+/** «Más»: secciones complementarias (Información, Audiovisual, Equipo, Glosario). */
+function MasEscritorio({ pathname, reducir }: { pathname: string; reducir: boolean }) {
+  const [abiertoEn, setAbiertoEn] = useState<string | null>(null);
+  const abierto = abiertoEn === pathname;
+  const contRef = useRef<HTMLLIElement>(null);
+  const idSub = useId();
+  const activo = navegacionComplementaria.some((c) => pathname === c.href);
+
+  useEffect(() => {
+    if (!abierto) return;
+    const fuera = (e: PointerEvent) => {
+      if (!contRef.current?.contains(e.target as Node)) setAbiertoEn(null);
+    };
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setAbiertoEn(null);
+    document.addEventListener("pointerdown", fuera);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("pointerdown", fuera);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [abierto]);
+
+  return (
+    <li
+      ref={contRef}
+      className="relative ml-1 flex items-center border-l border-gris/20 pl-1"
+      onMouseEnter={() => setAbiertoEn(pathname)}
+      onMouseLeave={() => setAbiertoEn(null)}
+    >
+      <button
+        type="button"
+        aria-expanded={abierto}
+        aria-controls={idSub}
+        onClick={() => setAbiertoEn(abierto ? null : pathname)}
+        className={`flex h-[var(--nav-h)] items-center gap-1.5 px-2.5 font-display text-[1rem] font-semibold uppercase tracking-[0.05em] transition-colors duration-200 ${
+          activo || abierto ? "text-blanco" : "text-gris hover:text-blanco"
+        }`}
+      >
+        Más
+        <span aria-hidden="true" className={`text-xs transition-transform duration-200 ${abierto ? "rotate-180" : ""}`}>
+          ▾
+        </span>
+      </button>
+      <AnimatePresence>
+        {abierto && (
+          <motion.div
+            id={idSub}
+            className="absolute right-0 top-full w-[17rem] border border-gris/20 bg-noche p-2 shadow-[0_24px_48px_-12px_rgb(0_3_7/0.8)]"
+            initial={reducir ? { opacity: 0 } : { opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, transition: { duration: 0.12 } }}
+            transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+          >
+            <ul>
+              {navegacionComplementaria.map((c) => (
+                <li key={c.href}>
+                  <Link
+                    href={c.href}
+                    aria-current={pathname === c.href ? "page" : undefined}
+                    className={`block px-3 py-3 font-display text-[1.125rem] font-semibold uppercase tracking-[0.04em] transition-colors duration-150 hover:bg-carbon ${
+                      pathname === c.href ? "text-rojo" : "text-blanco"
+                    }`}
+                  >
+                    {c.etiqueta}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </motion.div>
         )}
       </AnimatePresence>

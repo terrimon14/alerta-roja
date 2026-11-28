@@ -6,14 +6,14 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
-  // Las antiguas páginas por capítulo ahora son anclas del reportaje continuo.
+  // Las antiguas URL por capítulo llevan a su apartado actual.
   async redirects() {
     return [
-      { source: "/reportaje/la-verdad-oculta", destination: "/reportaje#introduccion", permanent: false },
-      { source: "/reportaje/desde-adentro", destination: "/reportaje#mas-alla-de-la-tarifa", permanent: false },
-      { source: "/reportaje/la-voz-de-quienes-piden", destination: "/reportaje#lo-que-viven-los-consumidores", permanent: false },
-      { source: "/reportaje/detras-del-casco", destination: "/reportaje#trabajar-sobre-dos-ruedas", permanent: false },
-      { source: "/reportaje/radiografia-del-cobro", destination: "/reportaje#contexto-laboral", permanent: false },
+      { source: "/reportaje/la-verdad-oculta", destination: "/reportaje", permanent: false },
+      { source: "/reportaje/desde-adentro", destination: "/desde-adentro", permanent: false },
+      { source: "/reportaje/la-voz-de-quienes-piden", destination: "/podcast", permanent: false },
+      { source: "/reportaje/detras-del-casco", destination: "/entrevista", permanent: false },
+      { source: "/reportaje/radiografia-del-cobro", destination: "/radiografia-del-cobro", permanent: false },
     ];
   },
   partialPrefetching: true,

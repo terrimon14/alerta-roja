@@ -47,7 +47,12 @@ export function NombreAnimado({ texto, estilo, className = "", retardo = 0, alCa
     oculto: (i: number) => ({ y: `${-ALTURAS[i % ALTURAS.length]}em`, rotate: GIROS[i % GIROS.length], opacity: 0 }),
     visible: (i: number) => {
       if (reducir)
-        return { y: 0, rotate: 0, opacity: 1, transition: { y: { duration: 0 }, rotate: { duration: 0 }, opacity: fundido(i) } };
+        return {
+          y: 0,
+          rotate: 0,
+          opacity: 1,
+          transition: { y: { duration: 0 }, rotate: { duration: 0 }, opacity: fundido(i) },
+        };
       const h = ALTURAS[i % ALTURAS.length];
       const g = GIROS[i % GIROS.length];
       const transicion = {
@@ -103,21 +108,27 @@ export function NombreAnimado({ texto, estilo, className = "", retardo = 0, alCa
         initial="oculto"
         {...(alCargar ? { animate: "visible" } : { whileInView: "visible", viewport: { once: true, amount: 0.6 } })}
       >
-        {letras.map((ch, i) => (
-          <span
-            key={i}
-            className="inline-block transition-transform duration-300 ease-[var(--ease-out)] motion-safe:group-hover/nombre:-translate-y-[0.08em]"
-            style={{ transitionDelay: `${i * 45}ms` }}
-          >
-            <motion.span
-              custom={i}
-              variants={estilo === "caida" ? caida : deslizar}
-              className="inline-block origin-bottom will-change-transform"
+        {letras.map((ch, i) =>
+          // Un espacio dentro de un inline-block se colapsa a ancho cero y pega las palabras:
+          // se deja como texto normal entre las letras.
+          ch === " " ? (
+            <span key={i}> </span>
+          ) : (
+            <span
+              key={i}
+              className="inline-block transition-transform duration-300 ease-[var(--ease-out)] motion-safe:group-hover/nombre:-translate-y-[0.08em]"
+              style={{ transitionDelay: `${i * 45}ms` }}
             >
-              {ch}
-            </motion.span>
-          </span>
-        ))}
+              <motion.span
+                custom={i}
+                variants={estilo === "caida" ? caida : deslizar}
+                className="inline-block origin-bottom will-change-transform"
+              >
+                {ch}
+              </motion.span>
+            </span>
+          ),
+        )}
       </motion.span>
     </span>
   );

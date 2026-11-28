@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BandaApartado, SiguienteApartado } from "@/components/apartados/NavegacionApartados";
 import Link from "next/link";
 import { PresentacionEntrevista } from "@/components/entrevista/PresentacionEntrevista";
 import { Revelar } from "@/components/motion/Revelar";
@@ -22,6 +23,7 @@ export default function EntrevistaPage() {
 
   return (
     <>
+      <BandaApartado href="/entrevista" />
       <PresentacionEntrevista variante="pagina" />
 
       {enElReportaje && (
@@ -70,6 +72,8 @@ export default function EntrevistaPage() {
 
       {/* Experiencias sin nombre */}
       <OtrasVoces />
+
+      <SiguienteApartado href="/entrevista" />
     </>
   );
 }

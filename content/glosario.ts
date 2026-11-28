@@ -21,6 +21,12 @@ export type TerminoGlosario = {
   termino: string;
   definicion: string | null;
   fuente: string | null;
+  /**
+   * Para siglas sin definición en el archivo del glosario: nombre completo tal como lo
+   * escribe el propio reportaje (con su artículo). Se muestra como «Sigla de …».
+   */
+  sigla?: string;
+  /** Nota interna para el equipo. No se muestra en la web. */
   revision?: string;
 };
 
@@ -253,6 +259,7 @@ export const glosario: TerminoGlosario[] = [
     id: "udape",
     termino: "UDAPE",
     definicion: null,
+    sigla: "la Unidad de Análisis de Políticas Sociales y Económicas",
     fuente: "https://www.udape.gob.bo/wp-content/uploads/2026/03/Analisis-de-la-condicion-actividad-2025.pdf",
     revision: "El archivo del glosario solo trae el enlace a la fuente, sin definición. Además, el enlace corresponde a un documento de 2025, mientras que el informe cita el estudio «Análisis de la población ocupada, desocupada e inactiva en Bolivia entre los años 2015 y 2024». Confirmar que es la fuente correcta.",
   },
@@ -266,6 +273,7 @@ export const glosario: TerminoGlosario[] = [
     id: "ine",
     termino: "INE",
     definicion: null,
+    sigla: "el Instituto Nacional de Estadística",
     fuente: "https://www.ine.gob.bo/index.php/publicaciones/boletin-estadistico-parque-automotor-2024/",
     revision: "El archivo del glosario solo trae el enlace a la fuente, sin definición.",
   },
@@ -279,6 +287,7 @@ export const glosario: TerminoGlosario[] = [
     id: "bcb",
     termino: "BCB",
     definicion: null,
+    sigla: "el Banco Central de Bolivia",
     fuente: "https://www.bcb.gob.bo/informe-de-estabilidad-financiera",
     revision: "El archivo del glosario solo trae el enlace a la fuente, sin definición.",
   },

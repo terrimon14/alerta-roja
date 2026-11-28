@@ -45,6 +45,14 @@ export const podcast = {
   },
 };
 
+/**
+ * REPORTAJE AUDIOVISUAL — DESACTIVADO TEMPORALMENTE.
+ * Con `false`, el apartado no aparece en el menú, el menú móvil, el pie ni la portada,
+ * y /audiovisual responde 404. Sus archivos y componentes se conservan:
+ * para recuperarlo basta con cambiarlo a `true`.
+ */
+export const AUDIOVISUAL_PUBLICADO = false;
+
 /** Reportaje audiovisual: todavía sin enlace. */
 export const reportajeAudiovisual: MedioYouTube = {
   youtubeUrl: null,
