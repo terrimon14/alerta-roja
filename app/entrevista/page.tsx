@@ -7,6 +7,7 @@ import { TextoConGlosario } from "@/components/glosario/TextoConGlosario";
 import { getEntrevistado, textoFragmento, seccionDeFragmento, verificarTestimonios } from "@/content/entrevista";
 import { TestimonioIdentificado } from "@/components/entrevista/TestimonioIdentificado";
 import { OtrasVoces } from "@/components/entrevista/OtrasVoces";
+import { ResumenEntrevista } from "@/components/entrevista/ResumenEntrevista";
 import { entrevista } from "@/content/medios";
 import { rutaSeccion } from "@/content/estructura";
 
@@ -25,6 +26,8 @@ export default function EntrevistaPage() {
     <>
       <BandaApartado href="/entrevista" />
       <PresentacionEntrevista variante="pagina" />
+      {/* Resumen de la entrevista con José Serpa: ficha, temas, vehículos y mensaje final */}
+      <ResumenEntrevista />
 
       {enElReportaje && (
         <section aria-labelledby="t-en-el-reportaje" className="bg-blanco text-carbon">
