@@ -9,13 +9,14 @@ const FUENTES = {
 } as const;
 
 /** Cifras nacionales citadas en el informe, con su fuente tal como aparece en el texto. */
-const cifras: { valor: string; texto: string; fuente: keyof typeof FUENTES }[] = [
+const cifras: { valor: string; texto: string; fuente?: keyof typeof FUENTES }[] = [
   {
     valor: "86,8 %",
     texto: "de la población ocupada en Bolivia tenía un empleo informal durante 2024.",
     fuente: "UDAPE",
   },
-  { valor: "83 %", texto: "fue la informalidad en el área urbana.", fuente: "UDAPE" },
+  // Enlace indicado por el equipo para esta cifra.
+  { valor: "83 %", texto: "fue la informalidad en el área urbana.", fuente: "INE" },
   {
     valor: "872.550",
     texto: "motocicletas registró el parque automotor boliviano durante 2024.",
@@ -46,20 +47,22 @@ export function CifrasContexto({ tono = "papel" }: { tono?: "papel" | "noche" })
             </dt>
             <dd className="flex flex-col gap-2">
               <span className="max-w-[40ch] text-[1.125rem] leading-snug">{c.texto}</span>
-              <p className={`font-mono text-[0.8125rem] leading-relaxed ${papel ? "text-carbon/75" : "text-gris"}`}>
-                FUENTE:{" "}
-                <a
-                  href={FUENTES[c.fuente]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`break-all underline decoration-1 underline-offset-[3px] transition-colors duration-200 ${
-                    papel ? "decoration-rojo-oscuro/60 hover:text-carbon" : "decoration-rojo/60 hover:text-blanco"
-                  }`}
-                >
-                  {FUENTES[c.fuente]}
-                  <span className="sr-only"> (abre en una pestaña nueva)</span>
-                </a>
-              </p>
+              {c.fuente && (
+                <p className={`font-mono text-[0.8125rem] leading-relaxed ${papel ? "text-carbon/75" : "text-gris"}`}>
+                  FUENTE:{" "}
+                  <a
+                    href={FUENTES[c.fuente]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`break-all underline decoration-1 underline-offset-[3px] transition-colors duration-200 ${
+                      papel ? "decoration-rojo-oscuro/60 hover:text-carbon" : "decoration-rojo/60 hover:text-blanco"
+                    }`}
+                  >
+                    {FUENTES[c.fuente]}
+                    <span className="sr-only"> (abre en una pestaña nueva)</span>
+                  </a>
+                </p>
+              )}
             </dd>
           </Revelar>
         ))}
