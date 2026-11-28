@@ -25,7 +25,7 @@ export default function EquipoPage() {
             </Difuminado>
             <h1 id="t-equipo" className="titular text-[clamp(3.75rem,11vw,10rem)] text-blanco">
               {/* Animación especial: las letras caen y rebotan, una línea tras otra */}
-              <TituloAnimado lineas={[{ texto: "Quiénes" }, { texto: "investigaron" }]} efecto="caida" alCargar retardo={0.15} escalon={0.45} />
+              <TituloAnimado lineas={[{ texto: "Periodistas" }]} efecto="caida" alCargar retardo={0.15} escalon={0.45} />
             </h1>
           </div>
           <Difuminado as="p" alCargar retardo={1.2} className="font-mono text-[0.875rem] tracking-[0.12em] text-gris uppercase">

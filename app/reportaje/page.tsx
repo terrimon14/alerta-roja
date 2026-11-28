@@ -6,7 +6,6 @@ import {
   FOTO_PORTADA,
   INTRO_ID,
   indiceReportaje,
-  minutosDeLectura,
   seccionesLectura,
   textoPlano,
   verificarContenido,
@@ -37,10 +36,6 @@ export default function ReportajePage() {
           entradilla={
             <p className="font-mono text-[0.875rem] leading-relaxed tracking-[0.06em] text-gris uppercase">
               Introducción · {seccionesLectura.length} secciones · Conclusión
-              <span aria-hidden="true" className="mx-2 text-rojo">
-                /
-              </span>
-              {minutosDeLectura()} min de lectura
             </p>
           }
         >

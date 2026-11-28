@@ -6,7 +6,6 @@
  * `foco` → object-position para recortes editoriales (qué parte de la foto se conserva).
  *
  * Fotos NO usadas a propósito (pendientes de confirmación del equipo):
- * - delivery_viendo_una_casilla_de_costado.png → tiene la marca de agua «Dola AI»; podría ser generada con IA.
  * - delivery_recogiendo_pedido.png → mismo formato que la anterior; confirmar que es una foto real.
  * - delivery_en_moto_de_posando_de_lateral.jpg → es la misma toma que delivery_de_lado_en_moto.jpg.
  */
@@ -76,6 +75,16 @@ export const fotos = {
     alt: "Primer plano de un repartidor con capucha y el rostro cubierto, con una radio sujeta al pecho y su mochila térmica azul.",
     credito: null,
     foco: "40% 35%",
+  },
+  casilla: {
+    // 1408×3104 con franjas negras arriba y abajo (y la marca «Dola AI» en la inferior):
+    // `foco` y el recorte 4:5 de «Detrás del casco» dejan fuera ambas franjas.
+    src: "/fotos_delivery/delivery_viendo_una_casilla_de_costado.png",
+    width: 1408,
+    height: 3104,
+    alt: "De noche, un repartidor con casco y mochila térmica azul de pie frente a la ventanilla de una casilla, junto a una reja.",
+    credito: null,
+    foco: "50% 42%",
   },
   filaMotos: {
     src: "/fotos_delivery/estacion_de_delivery3.webp",

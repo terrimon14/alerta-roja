@@ -23,7 +23,6 @@ import { Profundidad } from "@/components/motion/Profundidad";
  */
 
 const n2 = (n: number) => String(n).padStart(2, "0");
-const AVISO_FOTO = "Imagen de apoyo sobre el trabajo de delivery. No corresponde a José Serpa.";
 
 export function ResumenEntrevista() {
   return (
@@ -72,7 +71,7 @@ function Ficha() {
         </div>
 
         <div className="flex flex-col gap-5">
-          <FotoEditorial foto="enMoto" aspecto="3 / 2" sizes="(min-width: 1024px) 34vw, 100vw" tono="noche" pie={AVISO_FOTO} />
+          <FotoEditorial foto="casilla" aspecto="4 / 5" sizes="(min-width: 1024px) 34vw, 100vw" tono="noche" />
           <Revelar efecto="emerger" as="aside" className="flex flex-col gap-2 border-l-4 border-rojo pl-5">
             <p className="etiqueta text-gris">Sobre este apartado</p>
             <p className="text-[1rem] leading-relaxed text-blanco/85">

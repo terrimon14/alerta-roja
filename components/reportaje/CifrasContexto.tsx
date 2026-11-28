@@ -1,8 +1,15 @@
 import { Revelar } from "@/components/motion/Revelar";
 import { TituloAnimado } from "@/components/motion/TituloAnimado";
 
+/** Documento oficial de cada cifra: bajo cada una se muestra su URL completa, como enlace. */
+const FUENTES = {
+  UDAPE: "https://www.udape.gob.bo/wp-content/uploads/2026/03/Analisis-de-la-condicion-actividad-2025.pdf",
+  INE: "https://www.ine.gob.bo/index.php/publicaciones/boletin-estadistico-parque-automotor-2024/",
+  BCB: "https://www.bcb.gob.bo/informe-de-estabilidad-financiera",
+} as const;
+
 /** Cifras nacionales citadas en el informe, con su fuente tal como aparece en el texto. */
-const cifras = [
+const cifras: { valor: string; texto: string; fuente: keyof typeof FUENTES }[] = [
   {
     valor: "86,8 %",
     texto: "de la población ocupada en Bolivia tenía un empleo informal durante 2024.",
@@ -17,7 +24,7 @@ const cifras = [
   {
     valor: "394.000 → 443.000",
     texto: "personas ocupadas en transporte y almacenamiento en el área urbana, de junio de 2024 a junio de 2025.",
-    fuente: "BCB, Informe de Estabilidad Financiera (julio de 2025)",
+    fuente: "BCB",
   },
 ];
 
@@ -39,7 +46,19 @@ export function CifrasContexto({ tono = "papel" }: { tono?: "papel" | "noche" })
             </dt>
             <dd className="flex flex-col gap-2">
               <span className="max-w-[40ch] text-[1.125rem] leading-snug">{c.texto}</span>
-              <span className={`font-mono text-[0.8125rem] ${papel ? "text-carbon/75" : "text-gris"}`}>Fuente: {c.fuente}</span>
+              <a
+                href={FUENTES[c.fuente]}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`block max-w-full font-mono text-[0.8125rem] leading-relaxed break-all underline decoration-1 underline-offset-[3px] transition-colors duration-200 ${
+                  papel
+                    ? "text-carbon/75 decoration-rojo-oscuro/60 hover:text-carbon"
+                    : "text-gris decoration-rojo/60 hover:text-blanco"
+                }`}
+              >
+                {FUENTES[c.fuente]}
+                <span className="sr-only"> (abre en una pestaña nueva)</span>
+              </a>
             </dd>
           </Revelar>
         ))}

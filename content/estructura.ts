@@ -146,16 +146,6 @@ export function textoPlano(texto: string): string {
   return texto.replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, "$1");
 }
 
-/** Minutos de lectura estimados (≈200 palabras por minuto). */
-export function minutosDeLectura(): number {
-  const palabras = partesReportaje()
-    .flatMap((p) => p.parrafos)
-    .map(textoPlano)
-    .join(" ")
-    .split(/\s+/).length;
-  return Math.max(1, Math.round(palabras / 200));
-}
-
 /**
  * Comprobaciones de integridad del contenido. Se ejecuta al compilar /reportaje:
  * si algo no coincide con el informe, la compilación se detiene.
