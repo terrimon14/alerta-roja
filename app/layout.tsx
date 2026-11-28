@@ -34,7 +34,6 @@ export const metadata: Metadata = {
   },
   description:
     "Investigación periodística de Alerta Roja sobre el servicio de delivery en Cochabamba, Bolivia: sobreprecios, gastos y condiciones detrás de cada entrega.",
-  icons: { icon: "/logo/logo.png" },
 };
 
 export const viewport: Viewport = {
