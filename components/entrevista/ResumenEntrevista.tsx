@@ -75,8 +75,8 @@ function Ficha() {
           <Revelar efecto="emerger" as="aside" className="flex flex-col gap-2 border-l-4 border-rojo pl-5">
             <p className="etiqueta text-gris">Sobre este apartado</p>
             <p className="text-[1rem] leading-relaxed text-blanco/85">
-              Los textos resumen la entrevista en video con José Serpa; no son citas textuales. Las fotografías son imágenes de
-              apoyo sobre el trabajo de delivery: ninguna corresponde a él.
+              Los textos resumen la entrevista en video con José Serpa; no son citas textuales. La fotografía muestra a José
+              Serpa durante la entrega de un pedido.
             </p>
           </Revelar>
         </div>
@@ -127,7 +127,7 @@ function Bloque({ bloque: b, tono }: { bloque: BloqueOficio; tono: "papel" | "ca
               ))}
             </div>
             <p className={`font-mono text-[0.75rem] leading-relaxed ${papel ? "text-carbon/70" : "text-gris"}`}>
-              Imágenes de apoyo sobre el trabajo de delivery. No corresponden a José Serpa.
+              Imágenes de apoyo sobre el trabajo de delivery.
             </p>
           </div>
 

@@ -8,8 +8,8 @@ import type { FotoId } from "./fotos";
  * - Se escribe en tercera persona, sin comillas: es un resumen, no una transcripción.
  * - José Serpa es repartidor entrevistado. NO se le presenta como «el infiltrado».
  *
- * Fotografías: imágenes de apoyo sobre el trabajo de delivery (content/fotos.ts).
- * Ninguna corresponde a José Serpa ni se presenta como retrato suyo.
+ * Fotografías (content/fotos.ts): la de la ficha (`casilla`) muestra a José Serpa durante la
+ * entrega de un pedido; las de los bloques son imágenes de apoyo sobre el trabajo de delivery.
  * `faltan`: fotografías que el apartado necesita y aún no existen en el proyecto.
  */
 
