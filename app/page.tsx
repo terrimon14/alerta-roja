@@ -10,7 +10,7 @@ import { GrupoEquipo } from "@/components/equipo/GrupoEquipo";
 import { Comparativa, Leyenda, AclaracionGanancia } from "@/components/radiografia/InfografiaCobro";
 import { TextoConGlosario } from "@/components/glosario/TextoConGlosario";
 import { introduccion, TITULO_REPORTAJE } from "@/content/reportaje";
-import { minutosDeLectura, seccionesLectura } from "@/content/estructura";
+import { seccionesLectura } from "@/content/estructura";
 import { AUDIOVISUAL_PUBLICADO } from "@/content/medios";
 import { BloqueAudiovisual } from "@/components/home/BloqueAudiovisual";
 
@@ -66,10 +66,6 @@ export default function Inicio() {
             <Revelar efecto="emerger" className="flex flex-col gap-8">
               <p className="font-mono text-[0.875rem] leading-relaxed tracking-[0.06em] text-gris uppercase">
                 Introducción · {seccionesLectura.length} secciones · Conclusión
-                <span aria-hidden="true" className="mx-2 text-rojo">
-                  /
-                </span>
-                {minutosDeLectura()} min de lectura
               </p>
               <div>
                 <BotonEnlace href="/reportaje">Leer el reportaje</BotonEnlace>
@@ -154,7 +150,7 @@ export default function Inicio() {
         />
         <div className="gutter mx-auto max-w-[96rem] py-[clamp(5rem,11vw,9rem)]">
           <div className="mb-12 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-            <EncabezadoSeccion etiqueta="Equipo de investigación" id="t-equipo" animado={{ lineas: [{ texto: "Quiénes" }, { texto: "investigaron" }], efecto: "juntar" }} />
+            <EncabezadoSeccion etiqueta="Equipo de investigación" id="t-equipo" animado={{ lineas: [{ texto: "Periodistas" }], efecto: "juntar" }} />
             <Revelar efecto="emerger">
               <BotonEnlace href="/equipo" variante="contorno">
                 Conocer al equipo
