@@ -20,7 +20,7 @@ export function OtrasVoces() {
           <div className="flex flex-col gap-6">
             <Difuminado as="p" className="etiqueta flex items-center gap-3 text-rojo-oscuro">
               <span aria-hidden="true" className="inline-block size-3 bg-rojo-oscuro" />
-              Sin nombre en el reportaje
+              
             </Difuminado>
             <h2 id="t-otras-voces" className="titular text-[clamp(3.25rem,8vw,7rem)]">
               <Difuminado as="span" className="block">
@@ -32,8 +32,7 @@ export function OtrasVoces() {
             </h2>
           </div>
           <Difuminado as="p" retardo={0.2} className="max-w-[48ch] text-[1.1875rem] leading-relaxed text-carbon/85">
-            Experiencias de repartidores y consumidores recogidas durante la investigación. El reportaje no identifica a
-            estas personas por su nombre; sus relatos se presentan tal como aparecen en el texto.
+            Experiencias de repartidores y consumidores recogidas durante la investigación.
           </Difuminado>
         </header>
 
