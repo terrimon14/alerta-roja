@@ -35,7 +35,7 @@ export function ElInfiltrado() {
             <Revelar efecto="revelado" className="lg:sticky lg:top-[calc(var(--nav-h)+2rem)]">
               <ReproductorYouTube
                 url={infiltrado.youtubeUrl}
-                titulo={`Video: ${infiltrado.titulo} · Desde adentro`}
+                titulo={`Video: ${infiltrado.titulo} · Desde dentro del trabajo del delivery`}
                 nombre="«El infiltrado»"
                 archivo="content/desde-adentro.ts → infiltrado.youtubeUrl"
               />

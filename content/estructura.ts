@@ -10,8 +10,8 @@ import type { FotoId } from "./fotos";
  * nunca el texto: el texto vive en content/reportaje.ts tal como está en el PDF.
  *
  * Fotografías: se reparten por su relación con el tema de cada sección, sin
- * atribuirlas a testimonios concretos. Sin pie de foto descriptivo (no hay datos
- * confirmados de lugar, fecha o persona); solo el crédito, aún pendiente.
+ * atribuirlas a testimonios concretos. Los pies de foto y créditos siguen el
+ * documento «PIES DE FOTO» del equipo; una foto sin `pie` se muestra sin descripción.
  *
  * Pendiente de revisión editorial: en «El comprobante que falta» el caso de la farmacia
  * aparece descrito en dos párrafos. Se conserva tal como está en el PDF.
@@ -23,16 +23,23 @@ import type { FotoId } from "./fotos";
 export const INTRO_ID = "introduccion";
 export const CONCLUSION_ID = "conclusion";
 
+/** Pie de foto literal y autor de la fotografía. */
+export type PieFoto = { texto: string; credito: string };
+
 /** Elementos que se intercalan después del párrafo `despuesDe` (base 0). */
 export type Inserto =
   | { tipo: "destacado"; despuesDe: number; texto: string }
-  | { tipo: "foto"; despuesDe: number; foto: FotoId }
+  | { tipo: "foto"; despuesDe: number; foto: FotoId; pie?: PieFoto }
   | { tipo: "desglose-mandil"; despuesDe: number }
   | { tipo: "cifras-contexto"; despuesDe: number };
 
 export type Presentacion = {
   /** foto grande de apertura, bajo el título de la sección */
   foto?: FotoId;
+  /** pie y crédito de la foto de apertura */
+  pie?: PieFoto;
+  /** recorte de la foto de apertura; si falta, 16 / 9 (horizontales) o 4 / 5 (verticales) */
+  aspectoFoto?: string;
   insertos: Inserto[];
 };
 
@@ -42,6 +49,10 @@ export const FOTO_PORTADA: FotoId = "mochila";
 const presentacion: Record<string, Presentacion> = {
   "el-precio-que-cambia": {
     foto: "celular",
+    pie: {
+      texto: "Repartidor de delivery, durante su jornada laboral, mientras espera la llegada de un nuevo pedido.",
+      credito: "Denis Vásquez",
+    },
     insertos: [
       {
         tipo: "destacado",
@@ -53,7 +64,14 @@ const presentacion: Record<string, Presentacion> = {
     ],
   },
   "trabajar-sobre-dos-ruedas": {
-    foto: "enMoto",
+    foto: "motocicleta",
+    // Se muestra en su formato original (≈ 4:3) para no cortar las ruedas.
+    aspectoFoto: "697 / 525",
+    pie: {
+      texto:
+        "Motocicleta de Delivery, medio de transporte utilizado por el repartidor para trasladar los pedidos durante su jornada laboral.",
+      credito: "Pablo Rueda",
+    },
     insertos: [
       {
         tipo: "destacado",
@@ -64,6 +82,10 @@ const presentacion: Record<string, Presentacion> = {
   },
   "mas-alla-de-la-tarifa": {
     foto: "nocturna",
+    pie: {
+      texto: "Repartidor de Delivery: esperando al cliente para entregar su pedido.",
+      credito: "Denis Vásquez",
+    },
     insertos: [
       {
         tipo: "destacado",
@@ -73,11 +95,26 @@ const presentacion: Record<string, Presentacion> = {
     ],
   },
   "entre-centrales": {
-    foto: "esperando",
-    insertos: [{ tipo: "foto", despuesDe: 1, foto: "grupo" }],
+    insertos: [
+      {
+        tipo: "foto",
+        despuesDe: 1,
+        foto: "grupo",
+        pie: {
+          texto: "Motocicletas equipadas con mochilas de reparto, listas para realizar pedidos.",
+          credito: "Virginia Soliz",
+        },
+      },
+    ],
   },
   "el-comprobante-que-falta": {
-    foto: "retrato",
+    foto: "comprobante",
+    // Se muestra en su formato original (vertical) para no cortar el comprobante.
+    aspectoFoto: "435 / 597",
+    pie: {
+      texto: "Comprobante: precios de las compras de productos en el supermercado.",
+      credito: "Virginia Soliz",
+    },
     insertos: [],
   },
   "lo-que-viven-los-consumidores": {
@@ -93,6 +130,10 @@ const presentacion: Record<string, Presentacion> = {
   },
   "contexto-laboral": {
     foto: "filaMotos",
+    pie: {
+      texto: "Estacionamiento de Deliverys: esperando pedidos para realizar la compra y entrega.",
+      credito: "Denis Vásquez",
+    },
     insertos: [{ tipo: "cifras-contexto", despuesDe: 2 }],
   },
 };

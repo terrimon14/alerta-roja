@@ -1,17 +1,15 @@
 import { Fragment, type ReactNode } from "react";
 import { introduccion } from "@/content/reportaje";
-import { INTRO_ID, seccionesLectura, type Inserto, type SeccionLectura } from "@/content/estructura";
+import { INTRO_ID, seccionesLectura, type Inserto, type PieFoto, type SeccionLectura } from "@/content/estructura";
 import { fotos, type FotoId } from "@/content/fotos";
 import { TextoConGlosario } from "@/components/glosario/TextoConGlosario";
 import { FotoEditorial } from "@/components/ui/FotoEditorial";
-import { Difuminado } from "@/components/motion/Difuminado";
 import { Filete } from "@/components/motion/Filete";
 import { TituloAnimado } from "@/components/motion/TituloAnimado";
 import { Destacado } from "./Destacado";
 import { DesgloseCasos } from "./DesgloseCasos";
 import { CifrasContexto } from "./CifrasContexto";
 
-const TOTAL = seccionesLectura.length;
 /** Margen para que el ancla no quede bajo el menú (y, en móvil, bajo la barra del índice). */
 const ANCLA = "scroll-mt-16 lg:scroll-mt-6";
 
@@ -47,26 +45,15 @@ export function CuerpoReportaje() {
 function Seccion({ s }: { s: SeccionLectura }) {
   return (
     <section id={s.id} aria-labelledby={`t-${s.id}`} className={`${ANCLA} mt-[clamp(5rem,11vw,9rem)]`}>
-      {/* Entrada de sección: el filete se traza, el número aparece y el título sube desde una máscara */}
+      {/* Entrada de sección: el filete se traza y el título sube desde una máscara (sin numeración) */}
       <header className="relative mx-auto mb-10 flex max-w-[52rem] flex-col gap-5 pt-6 md:mb-14">
         <Filete className="absolute inset-x-0 top-0 h-0.5 bg-carbon" />
-        <Difuminado as="p" className="flex items-baseline gap-3">
-          <span className="sr-only">
-            Sección {s.numero} de {TOTAL}
-          </span>
-          <span aria-hidden="true" className="font-display text-[clamp(3.5rem,7vw,5.5rem)] leading-[0.8] font-extralight text-rojo">
-            {String(s.numero).padStart(2, "0")}
-          </span>
-          <span aria-hidden="true" className="font-mono text-[0.8125rem] tracking-[0.12em] text-carbon/60">
-            / {String(TOTAL).padStart(2, "0")}
-          </span>
-        </Difuminado>
         <h2 id={`t-${s.id}`} className="titular text-[clamp(2.25rem,4.6vw,4rem)] leading-[0.92] text-carbon">
           <TituloAnimado lineas={s.titulo} efecto="linea" retardo={0.15} />
         </h2>
       </header>
 
-      {s.foto && <FotoApertura foto={s.foto} />}
+      {s.foto && <FotoApertura foto={s.foto} pie={s.pie} aspecto={s.aspectoFoto} />}
 
       <div className="prosa mx-auto max-w-[42rem]">
         {s.parrafos.map((p, i) => (
@@ -85,13 +72,15 @@ function Seccion({ s }: { s: SeccionLectura }) {
 }
 
 /** Foto grande al abrir la sección. Las verticales no se estiran: se muestran en su formato. */
-function FotoApertura({ foto }: { foto: FotoId }) {
+function FotoApertura({ foto, pie, aspecto }: { foto: FotoId; pie?: PieFoto; aspecto?: string }) {
   const f = fotos[foto];
   const vertical = f.height > f.width;
   return vertical ? (
     <FotoEditorial
       foto={foto}
-      aspecto="4 / 5"
+      aspecto={aspecto ?? "4 / 5"}
+      pie={pie?.texto}
+      credito={pie?.credito}
       sizes="(min-width: 768px) 24rem, 100vw"
       tono="papel"
       className="mx-auto mb-12 max-w-[24rem] md:mb-16"
@@ -99,7 +88,9 @@ function FotoApertura({ foto }: { foto: FotoId }) {
   ) : (
     <FotoEditorial
       foto={foto}
-      aspecto="16 / 9"
+      aspecto={aspecto ?? "16 / 9"}
+      pie={pie?.texto}
+      credito={pie?.credito}
       sizes="(min-width: 1024px) 52rem, 100vw"
       tono="papel"
       className="mx-auto mb-12 max-w-[52rem] md:mb-16"
@@ -120,6 +111,8 @@ function renderInserto(ins: Inserto): ReactNode {
         <FotoEditorial
           foto={ins.foto}
           aspecto="3 / 2"
+          pie={ins.pie?.texto}
+          credito={ins.pie?.credito}
           sizes="(min-width: 1280px) 58rem, (min-width: 1024px) 50rem, 100vw"
           tono="papel"
           className="my-16 xl:-mx-16 2xl:-mx-28"

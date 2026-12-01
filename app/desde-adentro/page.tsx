@@ -14,7 +14,7 @@ import { Revelar } from "@/components/motion/Revelar";
 import { ElInfiltrado } from "@/components/desde-adentro/ElInfiltrado";
 
 export const metadata: Metadata = {
-  title: "Desde adentro",
+  title: "Desde dentro del trabajo del delivery",
   description:
     "El infiltrado: un repartidor acompaña una entrega para ver cómo se gestionan los cobros adicionales y cómo reacciona el cliente. Con el desglose del caso y los seguimientos del reportaje.",
 };
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 const n2 = (n: number) => String(n).padStart(2, "0");
 
 /**
- * DESDE ADENTRO — el apartado del infiltrado: el episodio en video con su desglose
+ * DESDE DENTRO DEL TRABAJO DEL DELIVERY — el apartado del infiltrado: el episodio en video con su desglose
  * económico y lo que el reportaje escrito registró en sus seguimientos.
  * La entrevista con José Serpa vive en «Detrás del casco» (/entrevista).
  */
@@ -32,8 +32,8 @@ export default function DesdeAdentroPage() {
     <>
       <BandaApartado href="/desde-adentro" />
       <CabeceraPagina
-        etiqueta="Desde adentro · El trabajo de delivery por dentro"
-        animado={{ lineas: [{ texto: "Desde adentro" }, { texto: "del delivery", className: "text-rojo" }], efecto: "juntar" }}
+        etiqueta="Desde dentro del trabajo del delivery · El trabajo de delivery por dentro"
+        animado={{ lineas: [{ texto: "Desde dentro del trabajo" }, { texto: "del delivery", className: "text-rojo" }], efecto: "juntar" }}
         foto="nocturna"
       />
 

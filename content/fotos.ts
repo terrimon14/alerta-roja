@@ -86,6 +86,22 @@ export const fotos = {
     credito: null,
     foco: "50% 42%",
   },
+  motocicleta: {
+    src: "/fotos_delivery/foto_motocicleta.png",
+    width: 697,
+    height: 525,
+    alt: "Motocicleta de delivery estacionada de noche, con una mochila térmica azul sujeta al asiento.",
+    credito: null,
+    foco: "50% 50%",
+  },
+  comprobante: {
+    src: "/fotos_delivery/foto_comprobante.png",
+    width: 435,
+    height: 597,
+    alt: "Mano que sostiene el comprobante impreso de una compra de supermercado, con el detalle de productos y un total de Bs 92.",
+    credito: null,
+    foco: "50% 50%",
+  },
   filaMotos: {
     src: "/fotos_delivery/estacion_de_delivery3.webp",
     width: 992,
