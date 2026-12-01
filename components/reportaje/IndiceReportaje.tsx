@@ -24,8 +24,6 @@ function useParteActiva(ids: string[]) {
   return activa;
 }
 
-const num = (n: number | null) => (n === null ? "—" : String(n).padStart(2, "0"));
-
 type Props = { entradas: EntradaIndice[] };
 
 /** Índice lateral (escritorio): fijo junto al texto, marca la sección en lectura. */
@@ -55,13 +53,10 @@ export function IndiceLateral({ entradas }: Props) {
               <a
                 href={`#${e.id}`}
                 aria-current={actual ? "location" : undefined}
-                className={`grid grid-cols-[1.75rem_minmax(0,1fr)] gap-2 py-2 pl-4 font-display text-[1rem] leading-[1.15] font-semibold uppercase tracking-[0.02em] transition-colors duration-200 ${
+                className={`block py-2 pl-4 font-display text-[1rem] leading-[1.15] font-semibold uppercase tracking-[0.02em] transition-colors duration-200 ${
                   actual ? "text-carbon" : leida ? "text-carbon/55 hover:text-carbon" : "text-carbon/75 hover:text-carbon"
                 }`}
               >
-                <span className={`font-mono text-[0.75rem] leading-[1.5] font-normal ${actual ? "text-rojo" : "text-carbon/50"}`}>
-                  {num(e.numero)}
-                </span>
                 <span>{e.corta}</span>
               </a>
             </li>
@@ -111,7 +106,6 @@ export function IndiceMovil({ entradas }: Props) {
             <span className="truncate font-display text-[1.0625rem] leading-tight font-bold uppercase">
               {actual ? (
                 <>
-                  {actual.numero !== null && <span className="mr-2 font-mono text-[0.8125rem] font-normal text-rojo">{num(actual.numero)}</span>}
                   {actual.corta}
                 </>
               ) : (
@@ -145,11 +139,10 @@ export function IndiceMovil({ entradas }: Props) {
                       href={`#${e.id}`}
                       aria-current={esActual ? "location" : undefined}
                       onClick={() => setAbierto(false)}
-                      className={`grid min-h-12 grid-cols-[2rem_minmax(0,1fr)] items-baseline gap-2 py-3 text-[1rem] leading-snug ${
+                      className={`flex min-h-12 items-baseline py-3 text-[1rem] leading-snug ${
                         esActual ? "text-carbon" : "text-carbon/80"
                       }`}
                     >
-                      <span className={`font-mono text-[0.8125rem] ${esActual ? "text-rojo" : "text-carbon/50"}`}>{num(e.numero)}</span>
                       <span className={esActual ? "font-semibold" : undefined}>{e.etiqueta}</span>
                     </a>
                   </li>

@@ -168,7 +168,6 @@ export function SiteHeader() {
                                 pathname === h.href ? "text-rojo" : "text-gris"
                               }`}
                             >
-                              <span className="font-mono text-sm">{String(h.numero).padStart(2, "0")}</span>
                               {h.etiqueta}
                             </Link>
                           </li>
@@ -302,9 +301,6 @@ function ItemEscritorio({
                       pathname === h.href ? "text-rojo" : "text-blanco"
                     }`}
                   >
-                    <span className="font-mono text-sm text-gris group-hover:text-rojo">
-                      {String(h.numero).padStart(2, "0")}
-                    </span>
                     <span className="titular text-[1.5rem]">{h.etiqueta}</span>
                   </Link>
                 </li>

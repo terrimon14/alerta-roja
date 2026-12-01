@@ -16,6 +16,8 @@ type Props = {
   revelar?: boolean;
   /** nota visible bajo la foto, p. ej. «Imagen de referencia» */
   nota?: string;
+  /** autor de la foto en este uso; tiene prioridad sobre el crédito de content/fotos.ts */
+  credito?: string;
 };
 
 /** Fotografía con recorte editorial, pie y crédito. Optimizada con next/image. */
@@ -30,8 +32,10 @@ export function FotoEditorial({
   priority,
   revelar = true,
   nota,
+  credito: creditoUso,
 }: Props) {
   const f = fotos[foto];
+  const credito = creditoUso ?? f.credito;
   const imagen = (
     <div
       // Con dos recortes, ambos van como variables CSS: un aspect-ratio en línea anularía la clase lg:
@@ -58,14 +62,14 @@ export function FotoEditorial({
     <figure className={className}>
       {revelar ? <Revelar efecto="revelado">{imagen}</Revelar> : imagen}
       {/* El crédito solo aparece cuando está confirmado en content/fotos.ts */}
-      {(pie || nota || f.credito) && (
+      {(pie || nota || credito) && (
         <figcaption className={`mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 font-mono text-[0.8125rem] leading-relaxed ${textoPie}`}>
           {pie && <span className="max-w-[60ch]">{pie}</span>}
-          {(nota || f.credito) && (
+          {(nota || credito) && (
             <span>
               {nota}
-              {nota && f.credito ? " · " : ""}
-              {f.credito && `Foto: ${f.credito}`}
+              {nota && credito ? " · " : ""}
+              {credito && `Fotografía: ${credito}`}
             </span>
           )}
         </figcaption>

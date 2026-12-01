@@ -16,7 +16,7 @@ export type Apartado = {
 
 export const apartados: Apartado[] = [
   { numero: 1, titulo: "La verdad oculta de un delivery", categoria: "Reportaje escrito", href: "/reportaje", ancla: "reportaje" },
-  { numero: 2, titulo: "Desde adentro", categoria: "Testimonio del infiltrado", href: "/desde-adentro", ancla: "desde-adentro" },
+  { numero: 2, titulo: "Desde dentro del trabajo del delivery", categoria: "Testimonio del infiltrado", href: "/desde-adentro", ancla: "desde-adentro" },
   { numero: 3, titulo: "La voz de quienes piden", categoria: "Testimonios de clientes", href: "/podcast", ancla: "podcast" },
   { numero: 4, titulo: "Detrás del casco", categoria: "Entrevista", href: "/entrevista", ancla: "entrevista" },
   { numero: 5, titulo: "Radiografía del cobro", categoria: "Diagrama", href: "/radiografia-del-cobro", ancla: "radiografia" },

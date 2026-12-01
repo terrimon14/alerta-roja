@@ -76,7 +76,7 @@ export default function Inicio() {
         </div>
       </section>
 
-      {/* 02 · Desde adentro (testimonio del infiltrado) */}
+      {/* 02 · Desde dentro del trabajo del delivery (testimonio del infiltrado) */}
       <section id="desde-adentro" aria-labelledby="t-desde-adentro" className="relative isolate overflow-hidden bg-carbon">
         <div
           aria-hidden="true"
@@ -84,9 +84,9 @@ export default function Inicio() {
         />
         <div className="gutter mx-auto grid max-w-[96rem] gap-10 py-[clamp(5rem,10vw,8rem)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
           <EncabezadoSeccion
-            etiqueta="02 · Desde adentro · Testimonio del infiltrado"
+            etiqueta="02 · Desde dentro del trabajo del delivery · Testimonio del infiltrado"
             id="t-desde-adentro"
-            animado={{ lineas: "Desde adentro", efecto: "juntar" }}
+            animado={{ lineas: "Desde dentro del trabajo del delivery", efecto: "juntar" }}
           />
           <Revelar efecto="emerger" className="flex flex-col gap-6">
             <p className="max-w-[46ch] text-[1.1875rem] leading-relaxed text-blanco/90">
