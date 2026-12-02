@@ -71,10 +71,6 @@ function Seguimientos() {
               <TituloAnimado lineas={[{ texto: "Lo que se registró" }, { texto: "en los seguimientos", className: "text-rojo-oscuro" }]} efecto="linea" />
             </h2>
           </div>
-          <Difuminado as="p" retardo={0.15} className="max-w-[48ch] text-[1.125rem] leading-relaxed text-carbon/85">
-            Párrafos del reportaje que describen lo observado al acompañar a los repartidores durante sus jornadas. Se citan tal como
-            aparecen en el texto.
-          </Difuminado>
         </header>
         <div className="grid gap-5 md:grid-cols-2">
           {registrosSeguimiento.map((r, i) => {
