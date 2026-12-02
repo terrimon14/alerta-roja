@@ -23,7 +23,7 @@ import type { FotoId } from "./fotos";
 export const INTRO_ID = "introduccion";
 export const CONCLUSION_ID = "conclusion";
 
-/** Pie de foto literal y autor de la fotografía. */
+/** Pie de foto literal y autor (opcional: por defecto se usan los de content/fotos.ts). */
 export type PieFoto = { texto: string; credito: string };
 
 /** Elementos que se intercalan después del párrafo `despuesDe` (base 0). */
@@ -49,10 +49,6 @@ export const FOTO_PORTADA: FotoId = "mochila";
 const presentacion: Record<string, Presentacion> = {
   "el-precio-que-cambia": {
     foto: "celular",
-    pie: {
-      texto: "Repartidor de delivery, durante su jornada laboral, mientras espera la llegada de un nuevo pedido.",
-      credito: "Denis Vásquez",
-    },
     insertos: [
       {
         tipo: "destacado",
@@ -67,11 +63,6 @@ const presentacion: Record<string, Presentacion> = {
     foto: "motocicleta",
     // Se muestra en su formato original (≈ 4:3) para no cortar las ruedas.
     aspectoFoto: "697 / 525",
-    pie: {
-      texto:
-        "Motocicleta de Delivery, medio de transporte utilizado por el repartidor para trasladar los pedidos durante su jornada laboral.",
-      credito: "Pablo Rueda",
-    },
     insertos: [
       {
         tipo: "destacado",
@@ -82,10 +73,6 @@ const presentacion: Record<string, Presentacion> = {
   },
   "mas-alla-de-la-tarifa": {
     foto: "nocturna",
-    pie: {
-      texto: "Repartidor de Delivery: esperando al cliente para entregar su pedido.",
-      credito: "Denis Vásquez",
-    },
     insertos: [
       {
         tipo: "destacado",
@@ -100,10 +87,6 @@ const presentacion: Record<string, Presentacion> = {
         tipo: "foto",
         despuesDe: 1,
         foto: "grupo",
-        pie: {
-          texto: "Motocicletas equipadas con mochilas de reparto, listas para realizar pedidos.",
-          credito: "Virginia Soliz",
-        },
       },
     ],
   },
@@ -111,10 +94,6 @@ const presentacion: Record<string, Presentacion> = {
     foto: "comprobante",
     // Se muestra en su formato original (vertical) para no cortar el comprobante.
     aspectoFoto: "435 / 597",
-    pie: {
-      texto: "Comprobante: precios de las compras de productos en el supermercado.",
-      credito: "Virginia Soliz",
-    },
     insertos: [],
   },
   "lo-que-viven-los-consumidores": {
@@ -130,10 +109,6 @@ const presentacion: Record<string, Presentacion> = {
   },
   "contexto-laboral": {
     foto: "filaMotos",
-    pie: {
-      texto: "Estacionamiento de Deliverys: esperando pedidos para realizar la compra y entrega.",
-      credito: "Denis Vásquez",
-    },
     insertos: [{ tipo: "cifras-contexto", despuesDe: 2 }],
   },
 };

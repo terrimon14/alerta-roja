@@ -6,7 +6,6 @@ import { Revelar } from "@/components/motion/Revelar";
 import { TextoConGlosario } from "@/components/glosario/TextoConGlosario";
 import { CifrasContexto } from "@/components/reportaje/CifrasContexto";
 import { TituloAnimado } from "@/components/motion/TituloAnimado";
-import { Difuminado } from "@/components/motion/Difuminado";
 import { Filete } from "@/components/motion/Filete";
 import { introduccion, conclusion } from "@/content/reportaje";
 
@@ -38,13 +37,10 @@ export default function InformacionPage() {
       <div className="bg-blanco text-carbon">
         <div className="gutter mx-auto max-w-[96rem] py-[clamp(4rem,9vw,7rem)]">
           <ol className="flex flex-col">
-            {bloques.map((b, i) => (
+            {bloques.map((b) => (
               <li key={b.etiqueta} className="relative grid gap-6 py-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
                 <Filete className="absolute inset-x-0 top-0 bg-carbon/25" />
                 <div className="flex items-baseline gap-4">
-                  <Difuminado as="span" className="font-mono text-base text-rojo-oscuro">
-                    {String(i + 1).padStart(2, "0")}
-                  </Difuminado>
                   <h2 className="titular text-[clamp(2.25rem,4vw,3.5rem)]">
                     <TituloAnimado lineas={b.etiqueta} efecto="linea" retardo={0.1} />
                   </h2>
@@ -63,7 +59,7 @@ export default function InformacionPage() {
           </div>
 
           <div className="grid items-end gap-10 border-t border-carbon/20 pt-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-            <FotoEditorial foto="esperando" aspecto="16 / 9" sizes="(min-width: 1024px) 55vw, 100vw" tono="papel" />
+            <FotoEditorial foto="grupo" aspecto="16 / 9" sizes="(min-width: 1024px) 55vw, 100vw" tono="papel" />
             <Revelar efecto="emerger" className="flex flex-col gap-6">
               <p className="titular text-[clamp(2.25rem,4vw,3.5rem)]">El reportaje escrito completo</p>
               <div>

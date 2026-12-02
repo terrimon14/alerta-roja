@@ -19,7 +19,6 @@ export const metadata: Metadata = {
     "El infiltrado: un repartidor acompaña una entrega para ver cómo se gestionan los cobros adicionales y cómo reacciona el cliente. Con el desglose del caso y los seguimientos del reportaje.",
 };
 
-const n2 = (n: number) => String(n).padStart(2, "0");
 
 /**
  * DESDE DENTRO DEL TRABAJO DEL DELIVERY — el apartado del infiltrado: el episodio en video con su desglose
@@ -87,7 +86,6 @@ function Seguimientos() {
                 className="group flex flex-col gap-4 border border-carbon/15 bg-[color-mix(in_srgb,var(--color-blanco)_92%,var(--color-gris))] p-6 md:p-7"
               >
                 <p className="flex items-baseline gap-3">
-                  <span className="font-mono text-[0.8125rem] text-rojo-oscuro">{n2(i + 1)}</span>
                   <span className="titular text-[clamp(1.5rem,2.2vw,2rem)]">{r.etiqueta}</span>
                 </p>
                 <p className="flex-1 font-serif text-[1.0625rem] leading-[1.7] text-carbon/90">
@@ -98,7 +96,7 @@ function Seguimientos() {
                     href={rutaSeccion(sec.id)}
                     className="etiqueta inline-flex min-h-11 items-center gap-2 self-start text-carbon/70 transition-colors duration-200 hover:text-carbon"
                   >
-                    Del reportaje · {n2(sec.numero)} {sec.tituloCorto}
+                    Del reportaje · {sec.tituloCorto}
                     <span aria-hidden="true" className="text-rojo transition-transform duration-200 group-hover:translate-x-1">
                       →
                     </span>

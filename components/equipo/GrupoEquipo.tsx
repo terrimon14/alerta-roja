@@ -19,7 +19,7 @@ export function GrupoEquipo({ nivelNombre = "h3" }: { nivelNombre?: "h2" | "h3" 
       {equipo.map((p, i) => (
         <li key={p.foto ?? nombreCompleto(p)} className="flex">
           <Revelar efecto="emerger" retardo={(i % 5) * 0.08} className="flex w-full">
-            <Ficha persona={p} numero={i + 1} nivel={nivelNombre} />
+            <Ficha persona={p} nivel={nivelNombre} />
           </Revelar>
         </li>
       ))}
@@ -27,7 +27,7 @@ export function GrupoEquipo({ nivelNombre = "h3" }: { nivelNombre?: "h2" | "h3" 
   );
 }
 
-function Ficha({ persona, numero, nivel: H }: { persona: Integrante; numero: number; nivel: "h2" | "h3" }) {
+function Ficha({ persona, nivel: H }: { persona: Integrante; nivel: "h2" | "h3" }) {
   const nombre = nombreCompleto(persona);
   return (
     <article className="group relative flex w-full flex-col border border-[var(--linea)] bg-carbon/45 transition-[border-color,box-shadow,translate] duration-500 ease-[var(--ease-out)] hover:border-rojo/55 hover:shadow-[0_18px_40px_-22px_rgb(237_46_41/0.55)] motion-safe:hover:-translate-y-1">
@@ -49,9 +49,6 @@ function Ficha({ persona, numero, nivel: H }: { persona: Integrante; numero: num
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-noche/75 to-transparent transition-opacity duration-500 group-hover:opacity-40"
         />
-        <span aria-hidden="true" className="absolute top-2.5 left-3 font-mono text-[0.75rem] tracking-[0.14em] text-blanco/80">
-          {String(numero).padStart(2, "0")}
-        </span>
         <span aria-hidden="true" className="absolute top-3 right-3 h-4 w-4 border-t-2 border-r-2 border-rojo/80" />
       </Revelar>
 

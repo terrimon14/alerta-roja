@@ -4,7 +4,7 @@ import { EstudioPodcast } from "@/components/podcast/EstudioPodcast";
 import { podcast } from "@/content/medios";
 
 export const metadata: Metadata = {
-  title: "Podcast",
+  title: "Testimonio del Cliente",
   description: `${podcast.titulo}, con ${podcast.conductores.join(", ")}.`,
 };
 

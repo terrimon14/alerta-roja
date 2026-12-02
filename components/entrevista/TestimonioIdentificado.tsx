@@ -17,7 +17,6 @@ type Props = {
   invertido?: boolean;
 };
 
-const n2 = (n: number) => String(n).padStart(2, "0");
 
 /**
  * Testimonio escrito de un entrevistado identificado en el reportaje.
@@ -52,7 +51,7 @@ export function TestimonioIdentificado({ persona, numero, estiloNombre, tono, in
             <div className="flex flex-col gap-4">
               <Difuminado as="p" className="etiqueta flex items-center gap-3 text-rojo">
                 <span aria-hidden="true" className="inline-block size-3 bg-rojo" />
-                Testimonio {n2(numero)} · Escrito
+                Testimonio · Escrito
               </Difuminado>
               {/* Encabezado secundario: más pequeño que «Detrás del casco» (clamp 4,5–12 rem) */}
               <h2 id={idTitulo} className="titular text-[clamp(3.25rem,9vw,6.25rem)] leading-[0.86] text-blanco">
@@ -142,7 +141,7 @@ export function TestimonioIdentificado({ persona, numero, estiloNombre, tono, in
                       href={rutaSeccion(sec.id)}
                       className="etiqueta inline-flex min-h-11 items-center gap-2 self-start text-gris transition-colors duration-200 hover:text-blanco"
                     >
-                      Del reportaje · {n2(sec.numero)} {sec.tituloCorto}
+                      Del reportaje · {sec.tituloCorto}
                       <span aria-hidden="true" className="text-rojo transition-transform duration-200 group-hover:translate-x-1">
                         →
                       </span>

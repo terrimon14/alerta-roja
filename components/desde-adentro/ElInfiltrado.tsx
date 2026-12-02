@@ -8,7 +8,6 @@ import { TituloAnimado } from "@/components/motion/TituloAnimado";
 import { Filete } from "@/components/motion/Filete";
 import { RutaDelPrecio } from "./RutaDelPrecio";
 
-const n2 = (n: number) => String(n).padStart(2, "0");
 
 /**
  * «El infiltrado»: el episodio en video (sin reproducción automática), su texto de
@@ -58,9 +57,8 @@ export function ElInfiltrado() {
                       as="li"
                       key={m.titulo}
                       retardo={0.2 + i * 0.07}
-                      className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-3 border-t border-gris/15 py-3.5"
+                      className="border-t border-gris/15 py-3.5"
                     >
-                      <span className="font-mono text-[0.8125rem] text-rojo">{n2(i + 1)}</span>
                       <span className="flex flex-col gap-1">
                         <span className="font-display text-[1.25rem] leading-tight font-bold uppercase">{m.titulo}</span>
                         <span className="text-[1rem] leading-relaxed text-blanco/80">{m.texto}</span>

@@ -29,7 +29,7 @@ export const entrevista = {
 /** Podcast (datos entregados por el equipo). */
 export const podcast = {
   youtubeUrl: "https://www.youtube.com/watch?v=NQ3sbEx23Sw",
-  titulo: "El peso de la mochila podcast",
+  titulo: "El peso de la mochila · Testimonio del Cliente",
   conductores: ["Isis Camacho", "Adrián Betancourt", "Lino Lafuente"],
   /** Descripción general del podcast: el equipo aún no la entregó. */
   descripcion: null as string | null,

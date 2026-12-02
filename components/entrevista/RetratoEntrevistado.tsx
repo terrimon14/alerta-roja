@@ -28,7 +28,7 @@ const GRANO =
  * Para añadir la foto basta con escribir su ruta en content/entrevista.ts → `foto`;
  * el marco, la revelación y el hover se mantienen.
  */
-export function RetratoEntrevistado({ nombre, foto, foco = "50% 30%", numero, className = "" }: Props) {
+export function RetratoEntrevistado({ nombre, foto, foco = "50% 30%", className = "" }: Props) {
   const reducir = useReducedMotion();
   const inicial = [...nombre.normalize("NFC")][0];
 
@@ -159,9 +159,6 @@ export function RetratoEntrevistado({ nombre, foto, foco = "50% 30%", numero, cl
               <motion.rect variants={destino} x="258" y="296" width="12" height="12" fill="#ED2E29" style={{ originX: "264px", originY: "302px" }} />
             </svg>
 
-            <span className="absolute top-4 left-4 font-mono text-[0.75rem] tracking-[0.14em] text-gris/80">
-              T—{String(numero).padStart(2, "0")}
-            </span>
             <span className="etiqueta absolute inset-x-0 bottom-0 border-t border-gris/15 bg-noche/70 px-4 py-3 text-[0.6875rem] text-gris">
               Testimonio escrito · sin registro fotográfico
             </span>
