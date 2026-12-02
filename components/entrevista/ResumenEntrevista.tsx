@@ -35,7 +35,7 @@ export function ResumenEntrevista() {
   );
 }
 
-/** Ficha del entrevistado y aviso sobre el resumen (el video está arriba, en la presentación). */
+/** Ficha del entrevistado y su fotografía (el video está arriba, en la presentación). */
 function Ficha() {
   const datos = [
     { etiqueta: "Entrevistado", valor: fuente.entrevistado },
@@ -71,13 +71,6 @@ function Ficha() {
 
         <div className="flex flex-col gap-5">
           <FotoEditorial foto="casilla" aspecto="4 / 5" sizes="(min-width: 1024px) 34vw, 100vw" tono="noche" />
-          <Revelar efecto="emerger" as="aside" className="flex flex-col gap-2 border-l-4 border-rojo pl-5">
-            <p className="etiqueta text-gris">Sobre este apartado</p>
-            <p className="text-[1rem] leading-relaxed text-blanco/85">
-              Los textos resumen la entrevista en video con José Serpa; no son citas textuales. La fotografía muestra a José
-              Serpa durante la entrega de un pedido.
-            </p>
-          </Revelar>
         </div>
       </div>
     </section>
