@@ -44,7 +44,7 @@ export function ConclusionReportaje() {
           {[
             { href: "/glosario", antes: "Términos del reportaje", texto: "Glosario" },
             { href: "/entrevista", antes: "Ver", texto: "Entrevista" },
-            { href: "/podcast", antes: "Escuchar", texto: "Podcast" },
+            { href: "/podcast", antes: "Escuchar", texto: "Testimonio del Cliente" },
           ].map((l) => (
             <Link
               key={l.href}

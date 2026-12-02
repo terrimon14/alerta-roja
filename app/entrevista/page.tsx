@@ -56,7 +56,7 @@ export default function EntrevistaPage() {
                         <figcaption className="font-mono text-[0.8125rem] text-carbon/80">
                           Fragmento de la sección{" "}
                           <Link href={rutaSeccion(sec.id)} className="underline decoration-rojo-oscuro underline-offset-4 hover:text-rojo-oscuro">
-                            {String(sec.numero).padStart(2, "0")}. {sec.tituloCorto}
+                            {sec.tituloCorto}
                           </Link>
                         </figcaption>
                       )}

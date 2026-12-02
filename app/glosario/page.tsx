@@ -104,7 +104,6 @@ export default function GlosarioPage() {
                             <span key={c.id}>
                               {i > 0 && " · "}
                               <Link href={rutaSeccion(c.id)} className="underline decoration-rojo-oscuro underline-offset-4 hover:text-rojo-oscuro">
-                                {c.numero !== null ? `${String(c.numero).padStart(2, "0")} ` : ""}
                                 {c.etiqueta}
                               </Link>
                             </span>

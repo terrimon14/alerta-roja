@@ -96,7 +96,6 @@ export default function RadiografiaPage() {
               <Revelar efecto="emerger" retardo={i * 0.1} as="li" key={c.titulo} className="flex flex-col gap-4 bg-noche p-6 md:p-8">
                 <span className="flex items-center gap-3">
                   <span aria-hidden="true" className={`inline-block size-4 rounded-[2px] ${c.muestra}`} />
-                  <span className="font-mono text-[0.8125rem] text-gris">{String(i + 1).padStart(2, "0")}</span>
                 </span>
                 <h3 className="titular text-[clamp(1.75rem,2.8vw,2.5rem)]">{c.titulo}</h3>
                 <p className="text-[1.0625rem] leading-relaxed text-blanco/85">{c.texto}</p>

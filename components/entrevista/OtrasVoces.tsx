@@ -5,7 +5,6 @@ import { TextoConGlosario } from "@/components/glosario/TextoConGlosario";
 import { Difuminado } from "@/components/motion/Difuminado";
 import { TarjetaAnimada } from "./TarjetaAnimada";
 
-const n2 = (n: number) => String(n).padStart(2, "0");
 
 /**
  * Experiencias de repartidores y consumidores que el reportaje no identifica por
@@ -37,15 +36,12 @@ export function OtrasVoces() {
         </header>
 
         <div className="flex flex-col">
-          {otrasVoces.map((g, gi) => (
+          {otrasVoces.map((g) => (
             <div
               key={g.titulo}
               className="grid gap-8 border-t-2 border-carbon py-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16 lg:py-16"
             >
               <Difuminado className="flex flex-col gap-3 lg:sticky lg:top-[calc(var(--nav-h)+2rem)] lg:self-start">
-                <span aria-hidden="true" className="font-display text-[clamp(3rem,5vw,4.5rem)] leading-[0.8] font-extralight text-rojo">
-                  {n2(gi + 1)}
-                </span>
                 <h3 className="titular text-[clamp(2rem,3.4vw,3rem)]">{g.titulo}</h3>
               </Difuminado>
               <div className={`grid gap-5 ${g.voces.length > 1 ? "md:grid-cols-2" : ""}`}>
@@ -76,7 +72,7 @@ export function OtrasVoces() {
                           href={rutaSeccion(sec.id)}
                           className="etiqueta inline-flex min-h-11 items-center gap-2 self-start text-carbon/70 transition-colors duration-200 hover:text-carbon"
                         >
-                          Del reportaje · {n2(sec.numero)} {sec.tituloCorto}
+                          Del reportaje · {sec.tituloCorto}
                           <span aria-hidden="true" className="text-rojo transition-transform duration-200 group-hover:translate-x-1">
                             →
                           </span>

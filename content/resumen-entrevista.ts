@@ -65,7 +65,7 @@ export const bloques: BloqueOficio[] = [
         ],
       },
     ],
-    foto: "esperando",
+    foto: "grupo",
     fotoSecundaria: "celular",
     faltan: [],
   },

@@ -58,7 +58,7 @@ export function EstudioPodcast({ variante = "pagina", idTitulo = "t-podcast" }: 
             <span aria-hidden="true" className="relative flex size-3 items-center justify-center rounded-full bg-blanco">
               <span className="size-1.5 rounded-full bg-rojo-oscuro" />
             </span>
-            Podcast · En estudio
+            Testimonio del Cliente · En estudio
           </Difuminado>
           <H id={idTitulo} className="titular text-[clamp(3.75rem,11vw,10rem)] text-blanco">
             <TituloAnimado
@@ -74,7 +74,7 @@ export function EstudioPodcast({ variante = "pagina", idTitulo = "t-podcast" }: 
               retardo={0.9}
               className="mt-3 block font-mono text-[clamp(1rem,1.6vw,1.375rem)] font-medium tracking-[0.45em] text-gris normal-case"
             >
-              PODCAST
+              TESTIMONIO DEL CLIENTE
             </Difuminado>
           </H>
           <OndaAnimada alturas={ONDA} />
@@ -95,7 +95,7 @@ export function EstudioPodcast({ variante = "pagina", idTitulo = "t-podcast" }: 
               <ReproductorYouTube
                 url={podcast.youtubeUrl}
                 titulo={`${podcast.titulo}: ${ep.titulo}`}
-                nombre="el podcast"
+                nombre="el testimonio del cliente"
                 archivo="content/medios.ts → podcast.youtubeUrl"
               />
             </Revelar>
@@ -141,7 +141,6 @@ export function EstudioPodcast({ variante = "pagina", idTitulo = "t-podcast" }: 
                     ))}
                   </div>
                   <div className="flex min-w-0 flex-col gap-1 break-words lg:order-1">
-                    <span className="font-mono text-[0.8125rem] text-gris">CH {String(i + 1).padStart(2, "0")}</span>
                     <span className="titular text-[clamp(1.5rem,2.4vw,2.25rem)] text-blanco transition-transform duration-300 ease-[var(--ease-out)] motion-safe:group-hover:translate-x-1">
                       <TituloAnimado lineas={nombre} efecto="linea" retardo={0.25 + i * 0.12} />
                     </span>
@@ -153,7 +152,7 @@ export function EstudioPodcast({ variante = "pagina", idTitulo = "t-podcast" }: 
             <Difuminado retardo={0.2} className="flex flex-wrap gap-4">
               {variante === "portada" && (
                 <BotonEnlace href="/podcast" variante="contorno">
-                  Ir al podcast
+                  Ir al Testimonio del Cliente
                 </BotonEnlace>
               )}
               <BotonEnlace href={podcast.youtubeUrl} externo variante="contorno">

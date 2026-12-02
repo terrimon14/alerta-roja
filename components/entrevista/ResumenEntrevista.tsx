@@ -22,7 +22,6 @@ import { Profundidad } from "@/components/motion/Profundidad";
  * Antes estaba en «Desde adentro»; ese apartado es del infiltrado.
  */
 
-const n2 = (n: number) => String(n).padStart(2, "0");
 
 export function ResumenEntrevista() {
   return (
@@ -100,12 +99,8 @@ function Bloque({ bloque: b, tono }: { bloque: BloqueOficio; tono: "papel" | "ca
     >
       <div className="gutter mx-auto flex max-w-[96rem] flex-col gap-[clamp(2.5rem,5vw,4rem)] py-[clamp(4rem,8vw,6.5rem)]">
         {/* Encabezado del bloque */}
-        <header className="relative grid items-end gap-4 pt-8 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-8">
+        <header className="relative grid items-end gap-4 pt-8">
           <Filete className={`absolute inset-x-0 top-0 h-0.5 ${papel ? "bg-carbon" : "bg-blanco/60"}`} />
-          <Difuminado as="p" className="font-display text-[clamp(3.5rem,7vw,6rem)] leading-[0.8] font-extralight text-rojo">
-            <span className="sr-only">Parte </span>
-            {n2(b.numero)}
-          </Difuminado>
           <h2 id={`t-${b.id}`} className="titular max-w-[24ch] text-[clamp(2.25rem,4.6vw,4rem)] leading-[0.92]">
             <TituloAnimado lineas={b.titulo} efecto="linea" retardo={0.1} />
           </h2>

@@ -95,7 +95,7 @@ export function RutaDelPrecio() {
                 >
                   <span className="flex items-center justify-between gap-3">
                     <span className={`font-mono text-[0.75rem] tracking-[0.12em] uppercase ${esTotal ? "text-gris" : "text-carbon/70"}`}>
-                      {e.paso} · {e.titulo}
+                      {e.titulo}
                     </span>
                     <span aria-hidden="true" className="flex h-2.5 w-10 shrink-0 gap-[2px]">
                       {e.muestra.map((t) => (

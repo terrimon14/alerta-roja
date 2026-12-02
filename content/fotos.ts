@@ -2,12 +2,14 @@
  * Registro central de fotografías del reportaje.
  * Archivos en public/fotos_delivery/ (se respeta la carpeta original).
  *
- * `credito: null` → se muestra «Crédito pendiente». Complétalo con el nombre de quien tomó la foto.
+ * `pie` y `credito`: pie de foto y autor. Son los mismos en todas las apariciones de la foto
+ *   (FotoEditorial los toma de aquí). `null` → no se muestra; no se inventan pies ni créditos.
  * `foco` → object-position para recortes editoriales (qué parte de la foto se conserva).
  *
  * Fotos NO usadas a propósito (pendientes de confirmación del equipo):
  * - delivery_recogiendo_pedido.png → mismo formato que la anterior; confirmar que es una foto real.
  * - delivery_en_moto_de_posando_de_lateral.jpg → es la misma toma que delivery_de_lado_en_moto.jpg.
+ * - estacion_de_deliverys_esperando_pedidos.webp (`esperando`) → retirada; en su lugar se usa `grupo`.
  */
 
 export type Foto = {
@@ -15,6 +17,7 @@ export type Foto = {
   width: number;
   height: number;
   alt: string;
+  pie: string | null;
   credito: string | null;
   foco: string;
 };
@@ -25,6 +28,7 @@ export const fotos = {
     width: 5285,
     height: 4284,
     alt: "Repartidor de espaldas sobre su motocicleta, con capucha gris y una gran mochila térmica azul en primer plano.",
+    pie: null,
     credito: null,
     foco: "50% 55%",
   },
@@ -33,7 +37,8 @@ export const fotos = {
     width: 2160,
     height: 1366,
     alt: "Grupo de repartidores con casco junto a sus motocicletas estacionadas y sus mochilas térmicas, en una calle con árboles.",
-    credito: null,
+    pie: "Motocicletas equipadas con mochilas de reparto, listas para realizar pedidos.",
+    credito: "Virginia Soliz",
     foco: "55% 50%",
   },
   nocturna: {
@@ -41,7 +46,8 @@ export const fotos = {
     width: 5712,
     height: 4284,
     alt: "De noche, un repartidor con capucha de pie junto a su motocicleta con el faro encendido, en una calle residencial.",
-    credito: null,
+    pie: "Repartidor de Delivery: esperando al cliente para entregar su pedido.",
+    credito: "Denis Vásquez",
     foco: "45% 50%",
   },
   celular: {
@@ -49,7 +55,8 @@ export const fotos = {
     width: 609,
     height: 1082,
     alt: "De noche, un repartidor con capucha y el rostro cubierto mira la pantalla de su celular.",
-    credito: null,
+    pie: "Repartidor de delivery, durante su jornada laboral, mientras espera la llegada de un nuevo pedido.",
+    credito: "Denis Vásquez",
     foco: "50% 40%",
   },
   enMoto: {
@@ -57,6 +64,7 @@ export const fotos = {
     width: 1920,
     height: 1080,
     alt: "Repartidor con capucha y el rostro cubierto sentado en su motocicleta frente a una reja, con su mochila térmica a la espalda.",
+    pie: null,
     credito: null,
     foco: "55% 45%",
   },
@@ -65,6 +73,7 @@ export const fotos = {
     width: 992,
     height: 558,
     alt: "Repartidores con casco y chalecos rojos esperando junto a sus motocicletas en la calle.",
+    pie: null,
     credito: null,
     foco: "40% 50%",
   },
@@ -73,6 +82,7 @@ export const fotos = {
     width: 5712,
     height: 4284,
     alt: "Primer plano de un repartidor con capucha y el rostro cubierto, con una radio sujeta al pecho y su mochila térmica azul.",
+    pie: null,
     credito: null,
     foco: "40% 35%",
   },
@@ -83,7 +93,8 @@ export const fotos = {
     width: 1408,
     height: 3104,
     alt: "José Serpa durante la entrega de un pedido: de noche, con casco y mochila térmica azul, frente a la ventanilla de una casilla.",
-    credito: null,
+    pie: "Repartidor de Delivery, José Serpa: entregando un pedido en la recepción de un edificio.",
+    credito: "Virginia Soliz",
     foco: "50% 42%",
   },
   motocicleta: {
@@ -91,7 +102,8 @@ export const fotos = {
     width: 697,
     height: 525,
     alt: "Motocicleta de delivery estacionada de noche, con una mochila térmica azul sujeta al asiento.",
-    credito: null,
+    pie: "Motocicleta de Delivery, medio de transporte utilizado por el repartidor para trasladar los pedidos durante su jornada laboral.",
+    credito: "Pablo Rueda",
     foco: "50% 50%",
   },
   comprobante: {
@@ -99,7 +111,8 @@ export const fotos = {
     width: 435,
     height: 597,
     alt: "Mano que sostiene el comprobante impreso de una compra de supermercado, con el detalle de productos y un total de Bs 92.",
-    credito: null,
+    pie: "Comprobante: precios de las compras de productos en el supermercado.",
+    credito: "Virginia Soliz",
     foco: "50% 50%",
   },
   filaMotos: {
@@ -107,7 +120,8 @@ export const fotos = {
     width: 992,
     height: 558,
     alt: "Fila de motocicletas estacionadas en una calle; al fondo, un repartidor con mochila térmica roja.",
-    credito: null,
+    pie: "Estacionamiento de Deliverys: esperando pedidos para realizar la compra y entrega.",
+    credito: "Denis Vásquez",
     foco: "50% 50%",
   },
 } satisfies Record<string, Foto>;
