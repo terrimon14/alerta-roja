@@ -87,15 +87,14 @@ export const fotos = {
     foco: "40% 35%",
   },
   casilla: {
-    // 1408×3104 con franjas negras arriba y abajo (y la marca «Dola AI» en la inferior):
-    // `foco` y el recorte 4:5 de «Detrás del casco» dejan fuera ambas franjas.
-    src: "/fotos_delivery/delivery_viendo_una_casilla_de_costado.png",
-    width: 1408,
-    height: 3104,
-    alt: "José Serpa durante la entrega de un pedido: de noche, con casco y mochila térmica azul, frente a la ventanilla de una casilla.",
+    // 1046×1600: el recorte 4:5 de «Detrás del casco» conserva del casco a los pies.
+    src: "/fotos_delivery/delivery_viendo_una_casilla_de_costado.jpeg",
+    width: 1046,
+    height: 1600,
+    alt: "José Serpa durante la entrega de un pedido: de noche, con casco y chaqueta oscura, frente a la ventanilla de una casilla amarilla.",
     pie: "Repartidor de Delivery, José Serpa: entregando un pedido en la recepción de un edificio.",
     credito: "Virginia Soliz",
-    foco: "50% 42%",
+    foco: "50% 50%",
   },
   motocicleta: {
     src: "/fotos_delivery/foto_motocicleta.png",
